@@ -1,0 +1,16 @@
+/* About / Privacy / Contact pages: the same 1994 desktop as the app */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600;700&display=swap');
+:root{--hi:#fff;--lo:#808080;--dk:#1e1e1e;--face:#c3c3c3;--title:#2a5856;--acc:#e0367a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:conic-gradient(#2b7b78 25%,#2f8380 0 50%,#2b7b78 0 75%,#2f8380 0) 0 0/4px 4px;font:16px/1.6 "IBM Plex Sans",Tahoma,system-ui,sans-serif;color:#111;padding:28px 16px 48px}
+.win{max-width:760px;margin:0 auto;background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px var(--lo),inset 1px 1px #e4e4e4}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--title);color:#fff;padding:5px 10px;font-weight:700}
+.bar a{color:#fff;text-decoration:none;font-weight:600}
+.body{background:#fff;margin:8px;padding:22px 26px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+h1{margin:0 0 6px;font-size:30px;line-height:1.15}h2{margin:26px 0 6px;font-size:19px}
+p,li{max-width:64ch}a{color:#1d4f9c}
+code,kbd{font:500 14px "IBM Plex Mono",Menlo,monospace;background:#eee;padding:1px 5px;border:1px solid #ccc}
+.btn{display:inline-block;margin-top:10px;padding:6px 16px;background:var(--face);color:#000;text-decoration:none;font-weight:600;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi)}
+.btn.acc{background:var(--acc);color:#fff}
+.foot{max-width:760px;margin:14px auto 0;color:#e8f4f3;font-size:13px;text-align:center}.foot a{color:#fff}
+.small{color:#555;font-size:14px}

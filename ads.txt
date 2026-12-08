@@ -1,0 +1,4 @@
+# ads.txt for Pocket Chop
+# After AdSense approval, replace the line below with the exact line AdSense shows you
+# (Sites > your site > ads.txt). It looks like this, with your own pub- number:
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
