@@ -725,6 +725,20 @@ input[type=range]::-moz-range-thumb{width:10px;height:18px;border-radius:0;borde
 :root[data-phone] #mfxp .envr{height:30px}
 :root[data-chrome=flat] .dbox,.dbox{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 :root[data-phone] .dlg{padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
+
+/* share dialog: columns that fit the window */
+#dbox:has(.shw){width:min(1240px,100%)}
+.shw{align-items:start}
+.sho .drow:first-child{margin-top:0}
+.shs>label{display:block;font-weight:600;margin-bottom:6px}
+.shs .skins{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.shs .skn{height:38px;font-size:12px}
+.stgw{min-height:0}
+#stg,.stgw video{max-width:100%;max-height:calc(100dvh - 170px);border-radius:6px}
+@media (min-width:1100px){.shw{grid-template-columns:minmax(0,1.15fr) minmax(300px,1fr) minmax(250px,.75fr)}}
+@media (min-width:760px) and (max-width:1099.98px){.shw{grid-template-columns:minmax(0,1fr) minmax(280px,1fr)}.shs{grid-column:2}.stgw{grid-row:1/3}}
+@media (max-width:759.98px){.shw{grid-template-columns:minmax(0,1fr)}#stg,.stgw video{max-height:46vh}}
+@media (min-width:760px) and (max-height:820px){.sho .drow{margin:7px 0}.shs .skn{height:32px}.sho .tnt{height:24px}}
 </style>
 <style>
 .adslot{display:block;margin-top:10px;min-height:120px;overflow:hidden}
@@ -739,7 +753,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:18px;border-radius:0;borde
 }
 @media not all and (min-width:1181px) and (min-height:600px){#adSide,.cols .sitelinks{display:none!important}#adBottom:not([hidden]){margin:10px 12px 0}}
 </style>
-<meta name="pc-build" content="1796786699">
+<meta name="pc-build" content="1796786897">
 </head>
 <body>
 <script>
@@ -1651,7 +1665,7 @@ function stagePreview(){cancelAnimationFrame(VREC.prevRaf);const loop=()=>{if($(
 function stageStopPreview(){cancelAnimationFrame(VREC.prevRaf);}
 const VTYPE=(()=>{try{return ['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';}catch(e){return '';}})();
 function shareDlg(result){if(!(result&&result.blob))result=null;const seg=(k,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button class="${VS[k]===v?'on':''}" data-vk="${k}" data-vv="${v}">${l}</button>`).join('')}</div>`;
-  openDlg(`<h2>Share video</h2><div class="shw"><div class="stgw">${result?`<video controls playsinline src="${result.url}"></video>`:'<canvas id="stg" aria-label="Video preview"></canvas>'}</div><div>
+  openDlg(`<h2>Share video</h2><div class="shw"><div class="stgw">${result?`<video controls playsinline src="${result.url}"></video>`:'<canvas id="stg" aria-label="Video preview"></canvas>'}</div><div class="sho">
     ${result?`<p><b>Your video is ready</b> · ${fmtT(result.dur)} · ${result.ext.toUpperCase()}</p><div class="drow"><button class="b acc" id="vsave">Save video</button><button class="b" id="vagain">Record again</button></div><p class="hint">${result.ext==='webm'?'Most apps take WebM; if one does not, convert it to MP4 first.':'MP4 posts straight to most apps.'}</p>`:`
     <div class="drow"><label>Shape</label>${seg('aspect',Object.entries(ASP).map(([k,v])=>[k,v[2]]))}</div>
     <div class="drow"><label>Play</label>${seg('src',[['song','Song'],['pat','Pattern '+LET[P.cur]],['live','Live']])}</div>
@@ -1660,9 +1674,8 @@ function shareDlg(result){if(!(result&&result.blob))result=null;const seg=(k,opt
     <div class="drow" style="align-items:flex-start"><label>Colour</label><div class="tints">${Object.entries(TINTS).map(([k,[l,c]])=>`<button class="tnt${VS.tint===k?' on':''}" data-vk="tint" data-vv="${k}" title="${l}" aria-label="${l}"><i style="background:${c||'var(--bg)'}"></i>${l}</button>`).join('')}</div></div>
     <div class="drow"><label>Beat</label>${seg('pulse',[['1','Flash on hits'],['0','Steady']])}</div>
     <div class="drow"><label for="vtitle">Title</label><input id="vtitle" class="numin" style="width:100%;text-align:left;padding:0 10px" maxlength="40" value="${esc(VS.title||P.name)}"></div>
-    <div class="drow" style="display:block"><label>Skin</label><div class="skins" style="margin-top:6px;grid-template-columns:repeat(2,minmax(0,1fr))">${Object.entries(SKINS).map(([k,[l]])=>`<button class="skn${P.skin===k?' on':''}" data-vsk="${k}"><i data-sw="${k}"></i>${l}</button>`).join('')}</div></div>
     <div class="drow"><button class="b acc" id="vgo">● Record video</button><button class="b" id="vfs" title="Show the video full screen, to perform or screen-record. Esc to leave.">⛶ Full screen</button><button class="b" data-act="close">Close</button></div>
-    <p class="hint">${VS.src==='live'?'Recording starts, the dialog gets out of the way, and everything you play is filmed. Press Stop when you are done.':VS.src==='song'?'Plays the song tape from line 1 to the end'+(+VS.ns>1?', '+VS.ns+' times through':'')+', then stops by itself. Live has no time limit.':'Plays pattern '+LET[P.cur]+' '+VS.np+' times, then stops. Live has no time limit.'}${VTYPE?'':' This browser cannot record video.'}</p>`}</div></div>`);
+    <p class="hint">${VS.src==='live'?'Recording starts, the dialog gets out of the way, and everything you play is filmed. Press Stop when you are done.':VS.src==='song'?'Plays the song tape from line 1 to the end'+(+VS.ns>1?', '+VS.ns+' times through':'')+', then stops by itself. Live has no time limit.':'Plays pattern '+LET[P.cur]+' '+VS.np+' times, then stops. Live has no time limit.'}${VTYPE?'':' This browser cannot record video.'}</p>`}</div>${result?'':`<div class="shs"><label>Skin</label><div class="skins">${Object.entries(SKINS).map(([k,[l]])=>`<button class="skn${P.skin===k?' on':''}" data-vsk="${k}"><i data-sw="${k}"></i>${l}</button>`).join('')}</div></div>`}</div>`);
   if(result){$('#vsave').onclick=()=>saveFile(fname()+'.'+result.ext,result.blob);$('#vagain').onclick=()=>shareDlg();return;}
   swatches();$$('#dbox [data-vk]').forEach(b=>b.onclick=()=>{VS[b.dataset.vk]=b.dataset.vv;VS.title=$('#vtitle').value;shareDlg();});
   $$('#dbox [data-vsk]').forEach(b=>b.onclick=()=>{P.skin=b.dataset.vsk;applySkin();save();VS.title=$('#vtitle').value;shareDlg();drawWave();});
@@ -1849,7 +1862,7 @@ document.fonts&&document.fonts.ready.then(()=>{renderAll();drawLcd();});
   sc.onload=function(){try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}};document.head.appendChild(sc);})();
 </script>
 <script>
-(function(){var B='1796786699',touched=false;addEventListener('pointerdown',function(){touched=true},{once:true,capture:true});
+(function(){var B='1796786897',touched=false;addEventListener('pointerdown',function(){touched=true},{once:true,capture:true});
   fetch(location.pathname,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="pc-build" content="(\d+)"/);
     if(!m||+m[1]<=+B)return;var k='pc-upd-'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}
     if(!touched)location.reload();else if(window.toast)toast('A new version of Pocket Chop is out · reload the page to get it');}).catch(function(){});})();
