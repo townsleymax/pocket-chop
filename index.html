@@ -739,6 +739,30 @@ input[type=range]::-moz-range-thumb{width:10px;height:18px;border-radius:0;borde
 @media (min-width:760px) and (max-width:1099.98px){.shw{grid-template-columns:minmax(0,1fr) minmax(280px,1fr)}.shs{grid-column:2}.stgw{grid-row:1/3}}
 @media (max-width:759.98px){.shw{grid-template-columns:minmax(0,1fr)}#stg,.stgw video{max-height:46vh}}
 @media (min-width:760px) and (max-height:820px){.sho .drow{margin:7px 0}.shs .skn{height:32px}.sho .tnt{height:24px}}
+
+/* ===== wide layout: every column ends on the same line ===== */
+.fxt{display:none}
+@media (min-width:1181px) and (min-height:600px){
+:root:not([data-phone]) .fxt{display:inline-flex;margin:-2px 0}
+:root:not([data-phone]) .fxt button{height:22px;padding:0 10px;font-size:13px}
+:root:not([data-phone]) .fxtt{display:none}
+:root:not([data-phone])[data-fxt=mst] #vinp,:root:not([data-phone]):not([data-fxt=mst]) #mfxp{display:none}
+.cols{display:flex;flex-direction:column}
+.cols>.tape{flex:1 1 auto;min-height:150px;display:flex;flex-direction:column}
+.cols>.tape .tl{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto}
+.cols>#vinp,.cols>#mfxp{flex:none}
+.colm>.panel{flex:1 0 auto}
+.colm>.panel .gw{flex:1 1 0;min-height:calc(24px + var(--rows,16) * 16px * var(--gz,1));display:flex;flex-direction:column}
+.colm>.panel .grid{flex:1 1 0;min-height:calc(22px + var(--rows,16) * 16px * var(--gz,1));align-content:start;grid-template-rows:20px repeat(var(--rows,16),minmax(calc(16px * var(--gz,1)),calc(30px * var(--gz,1))))}
+#mfxp .mfx{grid-template-columns:minmax(0,1fr);gap:6px}
+#mfxp .mfc{padding:4px 8px 3px}
+#mfxp .mft{height:22px;font-size:12px}
+#mfxp .mfc .envr{height:22px;margin:0;font-size:12px}
+#mfxp .vm{margin-bottom:8px}
+#mfxp .vm button{height:28px}
+}
+@media (min-width:1181px) and (min-height:600px){:root:not([data-phone]) :is(#vinp,#mfxp) h3 small{display:none}}
+@media (min-width:1181px) and (min-height:600px) and (max-height:780px){#mfxp .mfc .envr{height:19px}#mfxp .mft{height:20px}#mfxp .vm button{height:24px}#mfxp .vm{margin-bottom:5px}#mfxp .mfx{gap:4px}#mfxp .mfc{padding:3px 8px 2px}}
 </style>
 <style>
 .adslot{display:block;margin-top:10px;min-height:120px;overflow:hidden}
@@ -751,9 +775,11 @@ input[type=range]::-moz-range-thumb{width:10px;height:18px;border-radius:0;borde
   #adSide:not([hidden]){flex:1 1 auto;min-height:100px}
   #adBottom,.sitelinks-foot{display:none!important}
 }
-@media not all and (min-width:1181px) and (min-height:600px){#adSide,.cols .sitelinks{display:none!important}#adBottom:not([hidden]){margin:10px 12px 0}}
+.sitelinks-top{font-size:12px;padding:0 6px;white-space:nowrap;color:inherit;opacity:.75}.sitelinks-top a{color:inherit}
+:root[data-phone] .sitelinks-top{display:none!important}
+@media not all and (min-width:1181px) and (min-height:600px){#adSide,.sitelinks-top{display:none!important}#adBottom:not([hidden]){margin:10px 12px 0}}
 </style>
-<meta name="pc-build" content="1796786897">
+<meta name="pc-build" content="1796787548">
 </head>
 <body>
 <script>
@@ -797,7 +823,7 @@ window.PCLOGO=(function(){
   <input id="pname" aria-label="Song name" maxlength="40">
   <div class="tb"><button class="b" data-act="undo" title="Undo (⌘Z)">↶</button><button class="b" data-act="redo" title="Redo (⇧⌘Z)">↷</button></div>
   <div class="tb"><button class="b" data-act="new">New</button><button class="b" data-act="open">Open</button><button class="b" data-act="save" title="Save the project (song and sample) as a file">Save</button></div>
-  <span class="sp"></span>
+  <span class="sp"></span><nav class="sitelinks sitelinks-top"><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a></nav>
   <div class="tb"><button class="b" data-act="skins">Skin</button><button class="b" data-act="export">Export audio</button><button class="b acc" data-act="share">Share video</button></div>
 </header>
 <div class="trans">
@@ -878,7 +904,6 @@ window.PCLOGO=(function(){
     <div class="panel" id="vinp"></div>
     <div class="panel" id="mfxp"></div>
     <aside class="adslot" id="adSide" aria-label="Advertisement" hidden></aside>
-    <nav class="sitelinks"><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a></nav>
   </section>
 </main>
 <aside class="adslot" id="adBottom" aria-label="Advertisement" hidden></aside>
@@ -996,8 +1021,9 @@ function mfxApply(N){if(!N)return;const m=MFX(),ctx=N.ctx,live=!(typeof OfflineA
   const d=T.on?T.wow*.0016:0;N.dly.delayTime.value=d?d*1.4+.0004:0;set(N.lfoG.gain,d);set(N.flG.gain,T.on?T.wow*.00012:0);
   set(N.side.gain,W.on?W.w:1);
   set(N.pre.gain,L.on?Math.pow(10,L.gain/20):1);N.comp.threshold.value=L.on?-2:0;N.comp.ratio.value=L.on?20:1;N.comp.release.value=L.rel/1000;N.clip.curve=L.on?LCLIP:null;set(N.ceil.gain,L.on?.97/Math.max(1,P.master):1);}
+const fxTabs=c=>`<span class="seg fxt" role="tablist"><button class="${c==='vin'?'on':''}" data-act="fxt" data-v="vin">Vintage</button><button class="${c==='mst'?'on':''}" data-act="fxt" data-v="mst">Master</button></span>`;
 function renderMfx(){const el=$('#mfxp');if(!el)return;const m=MFX();
-  el.innerHTML=`<h3 title="Runs on everything after Vintage, and on exports and videos">Master <small>effects on the mix</small></h3><div class="vm">${Object.entries(MPRE).map(([k,[l]])=>`<button class="${m.m===k?'on':''}" data-act="mpre" data-v="${k}">${l}</button>`).join('')}</div><div class="mfx">${Object.entries(MFXD).map(([g,[l,t,ps]])=>`<div class="mfc${m[g].on?' on':''}" title="${t}"><div class="mfh"><button class="b mft${m[g].on?' on':''}" data-act="mfx" data-v="${g}" aria-pressed="${m[g].on}">${l}</button>${g==='lim'?'<span class="mgr" id="mgr"></span>':''}</div>${Object.entries(ps).map(([k,[mn,mx,st,pl,f]])=>`<label class="envr"><span>${pl}</span><input type="range" data-m="${g}.${k}" min="${mn}" max="${mx}" step="${st}" value="${m[g][k]}" aria-label="${l} ${pl}"><output data-mo="${g}.${k}">${f(m[g][k])}</output></label>`).join('')}</div>`).join('')}</div>`;}
+  el.innerHTML=`<h3 title="Runs on everything after Vintage, and on exports and videos">${fxTabs('mst')}<span class="fxtt">Master</span> <small>effects on the mix</small></h3><div class="vm">${Object.entries(MPRE).map(([k,[l]])=>`<button class="${m.m===k?'on':''}" data-act="mpre" data-v="${k}">${l}</button>`).join('')}</div><div class="mfx">${Object.entries(MFXD).map(([g,[l,t,ps]])=>`<div class="mfc${m[g].on?' on':''}" title="${t}"><div class="mfh"><button class="b mft${m[g].on?' on':''}" data-act="mfx" data-v="${g}" aria-pressed="${m[g].on}">${l}</button>${g==='lim'?'<span class="mgr" id="mgr"></span>':''}</div>${Object.entries(ps).map(([k,[mn,mx,st,pl,f]])=>`<label class="envr"><span>${pl}</span><input type="range" data-m="${g}.${k}" min="${mn}" max="${mx}" step="${st}" value="${m[g][k]}" aria-label="${l} ${pl}"><output data-mo="${g}.${k}">${f(m[g][k])}</output></label>`).join('')}</div>`).join('')}</div>`;}
 let MFXN=null;
 const SAFE=(()=>{const n=2048,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i/(n-1)*4-2,a=Math.abs(x);c[i]=Math.sign(x)*(a<.85?a:.85+.15*Math.tanh((a-.85)/.15));}return c;})();
 function chain(ctx,vin){const bus=ctx.createGain(),sh=ctx.createWaveShaper(),mg=ctx.createGain();sh.curve=SAFE;sh.oversample='2x';let vn=null;
@@ -1286,7 +1312,7 @@ function renderGrid(){const pt=P.pats[P.cur],base=0,N=pt.len*16,anySolo=anySoloA
   const cell={};for(const e of pt.ev)if(e.s>=0&&e.s<N){const id=e.k+':'+e.s;CNT[id]=(CNT[id]||0)+1;if(!cell[id]||e.v>cell[id].v)cell[id]=e;}
   for(const k of ROWS){const q=P.keys[k],mut=anySolo?!q.solo:q.mute,gk=BK+k;h+=`<div class="rh${k===P.sel?' sel':''}${mut?' rmuted':''}" data-row="${k}"><b data-act="selk" data-v="${k}">${FACE(k)}<kbd>${CKL[k]}</kbd></b><button class="ms${q.mute?' on':''}" data-act="mute" data-v="${k}" aria-label="Mute key ${FACE(k)}">M</button><button class="ms s${q.solo?' on':''}" data-act="solo" data-v="${k}" aria-label="Solo key ${FACE(k)}">S</button></div>`;
     for(let s=0;s<N;s++){const e=cell[gk+':'+s];h+=`<button class="c${s%4===0?' b4':''}${s%16===0&&s?' gbar':''}${Math.floor(s/4)%2?' alt':''}" data-k="${gk}" data-s="${base+s}" aria-label="Key ${FACE(k)}, step ${base+s+1}${e?', on':''}">${e?cellI(e,CNT[gk+':'+s]):''}</button>`;}}
-  const gr=$('#grid');gr.innerHTML=h;gr.style.setProperty('--rows',ROWS.length);gr.style.setProperty('--steps',N);gr.style.setProperty('--cw',N>64?'7px':N>32?'9px':N>16?'17px':'24px');gr.style.setProperty('--gz',GZ);$('#gzv').textContent=Math.round(GZ*100)+'%';gr.classList.toggle('seltool',!!GS.tool);$$('#rowseg button').forEach(b=>b.classList.toggle('on',b.dataset.v===(P.rows==='used'?'used':'all')));$('#selb').classList.toggle('on',!!GS.tool);markSel();renderSelBar();}
+  const gr=$('#grid');gr.innerHTML=h;gr.style.setProperty('--rows',ROWS.length);gr.parentNode.style.setProperty('--rows',ROWS.length);gr.style.setProperty('--steps',N);gr.style.setProperty('--cw',N>64?'7px':N>32?'9px':N>16?'17px':'24px');gr.style.setProperty('--gz',GZ);$('#gzv').textContent=Math.round(GZ*100)+'%';gr.classList.toggle('seltool',!!GS.tool);$$('#rowseg button').forEach(b=>b.classList.toggle('on',b.dataset.v===(P.rows==='used'?'used':'all')));$('#selb').classList.toggle('on',!!GS.tool);markSel();renderSelBar();}
 function renderGridSel(){$$('#grid .rh').forEach(r=>r.classList.toggle('sel',+r.dataset.row===P.sel));}
 function songBars(){return P.song.reduce((a,l)=>a+P.pats[l.p].len*l.n,0);}
 function renderTape(){const pi=T.playing&&P.mode==='song'?posInfo():null,bars=songBars();let bar=1;
@@ -1309,7 +1335,7 @@ const WF={tune:[-24,24,1,'Tune'],fine:[-50,50,1,'Fine'],gain:[0,2,.01,'Level'],p
 function renderWs(){const el=$('#wsp');if(!el)return;const W=P.banks[P.bank].ws,E=envOf();el.innerHTML=Object.entries(WF).map(([k,[mn,mx,st,l]])=>`<label class="envr"><span>${l}</span><input type="range" data-b="w.${k}" min="${mn}" max="${mx}" step="${st}" value="${W[k]}" aria-label="Whole sample ${l}"><output data-o="w.${k}">${fmtB('w.'+k,W[k])}</output></label>`).join('')+Object.entries(EF).map(([k,[mn,mx,st,l,t]])=>`<label class="envr" title="${t}"><span>${l}</span><input type="range" data-b="e.${k}" min="${mn}" max="${mx}" step="${st}" value="${E[k]}" aria-label="Sample ${l}"><output data-o="e.${k}">${E[k]}ms</output></label>`).join('');}
 function renderEnv(){renderWs();}
 function renderEnvOld(){const E=envOf();$('#envp').innerHTML=Object.entries(EF).map(([k,[mn,mx,st,l,t]])=>`<label class="envr" title="${t}"><span>${l}</span><input type="range" data-b="e.${k}" min="${mn}" max="${mx}" step="${st}" value="${E[k]}" aria-label="Sample ${l}"><output data-o="e.${k}">${E[k]}ms</output></label>`).join('');}
-function renderVin(){const v=P.vin;$('#vinp').innerHTML=`<h3 title="Rate and Bits are the converter: low rates alias and ring when you tune keys down. Filter and Ring are the resonant filter after it.">Vintage <small>the whole sampler</small></h3><div class="vm">${Object.entries(VMACH).map(([k,[l]])=>`<button class="${v.m===k?'on':''}" data-act="vin" data-v="${k}">${l}</button>`).join('')}</div><div class="fds">${Object.entries(VF).map(([f,d])=>fader('v.'+f,d,v[f])).join('')}</div>${wlOk||!ac?'':'<p class="hint">Vintage needs the audio worklet, which this browser did not load.</p>'}`;}
+function renderVin(){const v=P.vin;$('#vinp').innerHTML=`<h3 title="Rate and Bits are the converter: low rates alias and ring when you tune keys down. Filter and Ring are the resonant filter after it.">${fxTabs('vin')}<span class="fxtt">Vintage</span> <small>the whole sampler</small></h3><div class="vm">${Object.entries(VMACH).map(([k,[l]])=>`<button class="${v.m===k?'on':''}" data-act="vin" data-v="${k}">${l}</button>`).join('')}</div><div class="fds">${Object.entries(VF).map(([f,d])=>fader('v.'+f,d,v[f])).join('')}</div>${wlOk||!ac?'':'<p class="hint">Vintage needs the audio worklet, which this browser did not load.</p>'}`;}
 const TYPES={plex:['Plex','clear, technical'],space:['Space','70s grotesk'],dm:['DM','soft and round'],overpass:['Overpass','road-sign gothic'],sys:['System ’94','bitmap readouts']};
 let _F=null;const FT=()=>{if(_F)return _F;const cs=getComputedStyle(document.documentElement),v=k=>cs.getPropertyValue(k).trim();return _F={m:v("--ro"),s:v("--f"),r:+v("--rs")||1};};
 const TYPEF={plex:'"IBM Plex Sans"',space:'"Space Grotesk"',dm:'"DM Sans"',overpass:'Overpass'};
@@ -1846,7 +1872,7 @@ function phoneSetup(on){if(on===PHONE)return;PHONE=on;const r=document.documentE
     r.dataset.phone='';let t='pads';try{t=localStorage.getItem('pc-ptab')||'pads'}catch(e){}phTab(t);}
   else{while(PHM.length){const [el,ph]=PHM.pop();ph.parentNode.insertBefore(el,ph);ph.remove();}delete r.dataset.phone;delete r.dataset.ptab;delete r.dataset.ppg;requestAnimationFrame(()=>{try{drawWave();drawLcd();}catch(e){}});}}
 function ppg(v){if(!['key','smp','chop'].includes(v))v='key';document.documentElement.dataset.ppg=v;try{localStorage.setItem('pc-ppg',v)}catch(e){}$$('#pparm .pps button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));}
-ACT.ptab=d=>phTab(d.v);ACT.ppg=d=>ppg(d.v);
+ACT.ptab=d=>phTab(d.v);ACT.fxt=d=>{document.documentElement.dataset.fxt=d.v;try{localStorage.setItem('pc-fxt',d.v)}catch(e){}};try{document.documentElement.dataset.fxt=localStorage.getItem('pc-fxt')||'vin'}catch(e){document.documentElement.dataset.fxt='vin'}ACT.ppg=d=>ppg(d.v);
 phoneSetup(PHQ.matches);PHQ.addEventListener('change',e=>phoneSetup(e.matches));
 boot();
 document.fonts&&document.fonts.ready.then(()=>{renderAll();drawLcd();});
@@ -1862,7 +1888,7 @@ document.fonts&&document.fonts.ready.then(()=>{renderAll();drawLcd();});
   sc.onload=function(){try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}};document.head.appendChild(sc);})();
 </script>
 <script>
-(function(){var B='1796786897',touched=false;addEventListener('pointerdown',function(){touched=true},{once:true,capture:true});
+(function(){var B='1796787548',touched=false;addEventListener('pointerdown',function(){touched=true},{once:true,capture:true});
   fetch(location.pathname,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="pc-build" content="(\d+)"/);
     if(!m||+m[1]<=+B)return;var k='pc-upd-'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}
     if(!touched)location.reload();else if(window.toast)toast('A new version of Pocket Chop is out · reload the page to get it');}).catch(function(){});})();
