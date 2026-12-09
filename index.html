@@ -781,7 +781,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:18px;border-radius:0;borde
 :root[data-phone] .sitelinks-top{display:none!important}
 @media not all and (min-width:1181px) and (min-height:600px){#adSide,.sitelinks-top{display:none!important}#adBottom:not([hidden]){margin:10px 12px 0}}
 </style>
-<meta name="pc-build" content="1796844654">
+<meta name="pc-build" content="1796845046">
 </head>
 <body>
 <script>
@@ -879,7 +879,7 @@ window.PCLOGO=(function(){
 </ol><p class="hn">It's chopped at the hits onto the 16 keys. Play them with <b>1 2 3 4 · Q W E R · A S D F · Z X C V</b>. Just looking? <button class="lnk" data-act="demo">Load the demo kit</button></p></div><div class="wave"><canvas id="wavec" aria-label="Sample: drag a line to move a cut, double-click to add one, Alt-click a line to remove it, click a slice to hear it"></canvas></div><div class="wov" id="wov" title="Drag to move through the sample when zoomed in"><i id="wovt"></i></div></div>
     <div class="deck">
       <div class="drk"><span class="dl">Source</span><div class="srcrow"><button class="b" data-act="file">Open audio</button><button class="b" data-act="sample" data-v="mic">Mic</button><button class="b" data-act="sample" data-v="screen">Computer audio</button><button class="b" data-act="demo">Demo kit</button><button class="b" data-act="brkrand" title="Load a random break from the Breaks list">Random break</button></div><span class="ovw"><span class="dl" title="What happens when a new hit starts while another is still sounding">Overlap</span><div class="seg" id="ovseg"><button data-act="ov" data-v="layer">Layer</button><button data-act="ov" data-v="cut">Cut</button><button data-act="ov" data-v="groups">Groups</button></div><span class="hint" id="ovhint" style="margin:0 0 0 8px"></span></span></div>
-      <div class="drk"><span class="dl">Chop</span><div class="seg" id="chopseg"><button data-act="chop" data-v="auto">At the hits</button><button data-act="chop" data-v="even">16 even</button><button data-act="chop" data-v="manual">Manual</button><button data-act="chop" data-v="live">Live</button></div><button class="b" data-act="cutclr">Clear cuts</button><label class="thr" id="thrw" title="How loud a hit must be to get its own key. Lower finds more hits, higher only the strongest."><span>Threshold</span><input type="range" id="thr" min="0" max="1" step=".01"><output id="thro"></output></label></div>
+      <div class="drk"><span class="dl">Chop</span><div class="seg" id="chopseg"><button data-act="chop" data-v="auto">At the hits</button><button data-act="chop" data-v="even">16 even</button><button data-act="chop" data-v="manual">Manual</button><button data-act="chop" data-v="live">Live</button></div><button class="b" data-act="cutclr">Clear cuts</button><label class="thr" id="thrw" title="How loud a hit must be to get its own key. Higher keeps only the strongest hits. Below 30% the chops get finer and fill the 16 keys from the start, even if they stop before the end."><span>Threshold</span><input type="range" id="thr" min="0" max="1" step=".01"><output id="thro"></output></label></div>
       <div class="drk wsrow"><span class="dl" title="Applies to every key in this bank, on top of each key's own settings. Attack and Release fade every slice in and out.">Sample</span><div id="wsp"></div></div>
       <div class="keyrow" id="keyp"></div>
       <p class="hint" id="chophint"></p><p class="hint dropk">Drop an audio file anywhere. Play the keys with <b>1 2 3 4 · Q W E R · A S D F · Z X C V</b>.</p>
@@ -1071,18 +1071,24 @@ const anySoloAll=()=>P.banks.some(B=>B.keys.some(q=>q.solo));
 function audible(k){const q=(P.banks[k>>4]||P.banks[0]).keys[k&15];return anySoloAll()?q.solo:!q.mute;}
 
 /* ---------- chopping ---------- */
-function chopIn(buf,mode,a,z,thr){// chop just the trimmed part
-  const d=buf.duration;if(a==null||(a<.001&&z>d-.001))return chopAuto(buf,mode,thr);const sr=buf.sampleRate,i0=Math.floor(a*sr),i1=Math.min(buf.length,Math.ceil(z*sr));
-  const sub=mkBuf(buf.getChannelData(0).slice(i0,i1),buf.getChannelData(1).slice(i0,i1),sr);return chopAuto(sub,mode,thr).map(v=>v+a);}
-function chopAuto(buf,mode,thr=.35){const d=buf.duration;if(mode==='even'||d<.2)return Array.from({length:17},(_,i)=>d*i/16);
+function chopIn(buf,mode,a,z,thr,noFine){// chop just the trimmed part
+  const d=buf.duration;if(a==null||(a<.001&&z>d-.001))return chopAuto(buf,mode,thr,noFine);const sr=buf.sampleRate,i0=Math.floor(a*sr),i1=Math.min(buf.length,Math.ceil(z*sr));
+  const sub=mkBuf(buf.getChannelData(0).slice(i0,i1),buf.getChannelData(1).slice(i0,i1),sr);const r=chopAuto(sub,mode,thr,noFine),o=r.map(v=>v+a);o.early=r.early;return o;}
+function chopAuto(buf,mode,thr=.35,noFine){const d=buf.duration;if(mode==='even'||d<.2)return Array.from({length:17},(_,i)=>d*i/16);
   const sr=buf.sampleRate,L=buf.getChannelData(0),R=buf.getChannelData(1),hop=Math.max(64,Math.round(sr*.01)),n=Math.floor(L.length/hop),en=new Float32Array(n);
   let mx=0;for(let i=0;i<n;i++){let q=0;for(let j=i*hop,e=j+hop;j<e;j++){const v=L[j]+R[j];q+=v*v;}en[i]=Math.sqrt(q/hop)*.5;if(en[i]>mx)mx=en[i];}
   const nov=new Float32Array(n);for(let i=3;i<n;i++){const pr=(en[i-1]+en[i-2]+en[i-3])/3;nov[i]=en[i]>mx*(.002+thr*.05)?Math.max(0,Math.log((en[i]+1e-4)/(pr+1e-4))):0;}
   let mean=0;for(const v of nov)mean+=v;mean/=n||1;let sd=0;for(const v of nov)sd+=(v-mean)**2;sd=Math.sqrt(sd/(n||1));
   const cand=[];for(let i=3;i<n;i++){const v=nov[i];if(v<=mean+sd*thr*.8||v<.035+thr*.15)continue;let pk=true;for(let j=Math.max(0,i-3);j<=Math.min(n-1,i+3);j++)if(nov[j]>v){pk=false;break;}if(pk){let pe=en[i];for(let j=i;j<Math.min(n,i+4);j++)pe=Math.max(pe,en[j]);cand.push([i,Math.sqrt(Math.max(0,pe-(en[i-1]+en[i-2]+en[i-3])/3)/mx)]);}}
-  cand.sort((a,b)=>b[1]-a[1]);const cutS=(cand.length?cand[0][1]:0)*thr*.97;const pick=[0];for(const [i,sc] of cand){if(sc<cutS)break;if(pick.length>=16)break;if(pick.every(j=>Math.abs(j-i)>=5))pick.push(i);}
+  cand.sort((a,b)=>b[1]-a[1]);const cutS=(cand.length?cand[0][1]:0)*thr*.97,fine=!noFine&&thr<.3;
+  if(fine){const gap=Math.max(2,Math.round(2+thr*10)),pk=[0];for(const [i,sc] of cand){if(sc<cutS)break;if(pk.every(j=>Math.abs(j-i)>=gap))pk.push(i);}pk.sort((a,b)=>a-b);
+    const b=pk.map(i=>Math.max(0,i*hop/sr-.005));b[0]=0;if(b.length>17){const o=b.slice(0,17);o.early=true;return o;}b.push(d);return b;}
+  const pick=[0];for(const [i,sc] of cand){if(sc<cutS)break;if(pick.length>=16)break;if(pick.every(j=>Math.abs(j-i)>=5))pick.push(i);}
   const b=pick.map(i=>Math.max(0,i*hop/sr-.005)).sort((a,b)=>a-b);b[0]=0;b.push(d);
   return b;}
+// the end of the part being chopped: a fine chop can stop before it, so remember the real end
+const trimZ=s=>s.b?(s.early!=null&&s.tz!=null&&Math.abs(s.b[s.b.length-1]-s.early)<1e-6?s.tz:s.b[s.b.length-1]):undefined;
+function rechop(s,buf,mode,thr,noFine){const z=trimZ(s),b=chopIn(buf,mode,s.b&&s.b[0],z,thr,noFine);if(b.early){s.early=b[b.length-1];s.tz=z??buf.duration;}else{delete s.early;delete s.tz;}s.b=Array.from(b);}
 const nSl=()=>P.sample.b?Math.min(16,P.sample.b.length-1):0;
 function setSample(L,R,sr,name){let pk=0;for(let i=0;i<L.length;i++){const v=Math.max(Math.abs(L[i]),Math.abs(R[i]));if(v>pk)pk=v;}
   if(pk<1e-4){toast('That was silent · nothing to sample');return false;}
@@ -1090,7 +1096,7 @@ function setSample(L,R,sr,name){let pk=0;for(let i=0;i<L.length;i++){const v=Mat
   a=Math.max(0,a-Math.round(sr*.004));b=Math.min(L.length,b+Math.round(sr*.06),a+Math.round(sr*120));
   const g=pk<.7?.7/pk:1,oL=new Float32Array(b-a),oR=new Float32Array(b-a);for(let i=a;i<b;i++){oL[i-a]=L[i]*g;oR[i-a]=R[i]*g;}
   const buf=mkBuf(oL,oR,sr);snap();const id='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);BUF[id]=buf;
-  const chop=P.sample.chop==='live'||P.sample.chop==='manual'?'auto':P.sample.chop;P.sample={id,name,b:chopAuto(buf,chop),chop};putBuf(id,buf);changed();toast(name+' · chopped onto 16 keys');return true;}
+  const chop=P.sample.chop==='live'||P.sample.chop==='manual'?'auto':P.sample.chop;P.sample={id,name,b:Array.from(chopAuto(buf,chop,.35,true)),chop};putBuf(id,buf);changed();toast(name+' · chopped onto 16 keys');return true;}
 async function openAudio(f){await audio();const name=f.name.replace(/\.[^.]+$/,'').slice(0,32),vid=/^video\//.test(f.type)||/\.(mp4|mov|m4v|webm)$/i.test(f.name);
   try{const b=await ac.decodeAudioData(await f.arrayBuffer());setSample(b.getChannelData(0),b.numberOfChannels>1?b.getChannelData(1):b.getChannelData(0),b.sampleRate,name||'Recording');}
   catch(e){if(vid){srcTab('pl');plLoad({kind:'file',src:URL.createObjectURL(f),name:name||'Recording'});if(typeof phTab==='function'&&document.documentElement.hasAttribute('data-phone'))phTab('smp');toast('Press ● Sample, let it play through the part you want, then stop');}
@@ -1315,7 +1321,7 @@ function uiTrans(){$('#playb').textContent=T.playing?'■ Stop':'▶ Play';$('#p
   $('#quant').value=P.quant;$('#metb').classList.toggle('on',P.metro);$('#repb').classList.toggle('on',P.rep);$('#repq').value=P.repQ;$('#master').value=P.master;$('#pname').value=P.name;}
 function renderOv(){const o=ovOf(P.bank);$$('#ovseg button').forEach(b=>b.classList.toggle('on',b.dataset.v===o));const h=$('#ovhint');if(h)h.textContent=OVH[o];}
 function renderChop(){renderOv();const c=P.sample.chop;$$('#chopseg button').forEach(b=>b.classList.toggle('on',b.dataset.v===c));
-  $('#chophint').innerHTML=c==='live'?(PV.src?'Hit the keys as the sample plays: the first hit starts key <b>0</b>, each hit after starts the next key.':'Press <b>▶</b> on the calculator, then hit the keys as the sample plays to place the cuts.'):c==='manual'?'<b>Double-click</b> the screen to add a cut, <b>Alt-click</b> (or right-click) a line to remove it, drag lines to move them.':'Cuts are placed '+(c==='auto'?'at the hits':'evenly')+'. Drag a line to move it; any edit switches to Manual.';$('#chophint').innerHTML+=' The <b>first and last lines</b> are the trim. <b>Scroll</b> on the wave to zoom, <b>Shift-scroll</b> to move.';}
+  $('#chophint').innerHTML=c==='live'?(PV.src?'Hit the keys as the sample plays: the first hit starts key <b>0</b>, each hit after starts the next key.':'Press <b>▶</b> on the calculator, then hit the keys as the sample plays to place the cuts.'):c==='manual'?'<b>Double-click</b> the screen to add a cut, <b>Alt-click</b> (or right-click) a line to remove it, drag lines to move them.':'Cuts are placed '+(c==='auto'?'at the hits':'evenly')+'. Drag a line to move it; any edit switches to Manual.'+(c==='auto'&&P.sample.early!=null&&trimZ(P.sample)!==P.sample.b[P.sample.b.length-1]?' The 16 keys fill up at <b>'+fmtSec(P.sample.early)+'</b>: raise <b>Threshold</b> to reach further.':'');$('#chophint').innerHTML+=' The <b>first and last lines</b> are the trim. <b>Scroll</b> on the wave to zoom, <b>Shift-scroll</b> to move.';}
 const scopeAll=()=>P.scope==='all',inScope=e=>scopeAll()||(e.k>>4)===P.bank;
 function renderScope(){const m='M'+(P.bank+1),a=scopeAll();$$('#scopeseg button').forEach(b=>b.classList.toggle('on',b.dataset.v===(a?'all':'bank')));const sb=$('#scopebk');if(sb)sb.textContent=m+' only';
   const h=$('#gbkh');if(h)h.textContent='Editing bank '+m+(a?' · Copy and Clear touch all banks.':' · other banks’ hits are left alone.');
@@ -1442,7 +1448,7 @@ const ACT={big:()=>setBig(!document.documentElement.hasAttribute('data-big')),gz
   grp:d=>{snap();P.keys[P.sel].grp=+d.v;renderKeyP();save();},
   vin:d=>{snap();P.vin={m:d.v,...VMACH[d.v][1]};changed();},
   mfx:d=>{snap();const m=MFX(),g=m[d.v];g.on=!g.on;changed();},
-  chop:d=>{const s=P.sample;snap();s.chop=d.v;const buf=BUF[s.id];if(buf&&(d.v==='auto'||d.v==='even'))s.b=chopIn(buf,d.v,s.b&&s.b[0],s.b&&s.b[s.b.length-1],s.thr??.35);if(d.v!=='live')pvStop();changed();},
+  chop:d=>{const s=P.sample;snap();s.chop=d.v;const buf=BUF[s.id];if(buf&&(d.v==='auto'||d.v==='even'))rechop(s,buf,d.v,s.thr??.35);if(d.v!=='live')pvStop();changed();},
   chopc:()=>{const o=['auto','even','manual','live'];ACT.chop({v:o[(o.indexOf(P.sample.chop)+1)%4]});toast('Chop · '+CHOPN[P.sample.chop]);},
   cutclr:()=>{const s=P.sample,buf=BUF[s.id];if(!buf)return;snap();s.b=[s.b?s.b[0]:0,s.b?s.b[s.b.length-1]:buf.duration];s.chop='manual';changed();toast('Cuts cleared · the trimmed sample is on key 0');},
   ac:()=>{if(!P.sample.id)return;snap();pvStop();P.sample={id:null,name:'',b:null,chop:P.sample.chop};changed();toast('Sample cleared · ⌘Z brings it back');},
@@ -1460,7 +1466,7 @@ const ACT={big:()=>setBig(!document.documentElement.hasAttribute('data-big')),gz
   new:()=>confirmDlg('Start a new song?','The current song and its sample are replaced. Save it first if you want to keep it.','Start new',()=>{snap();const sk=P.skin;P=fresh();P.skin=sk;changed();}),
   bank:d=>{const b=+d.v;if(b===P.bank)return;P.bank=b;P.sel=Math.min(P.sel,15);changed();bankFlash();},
   zin:()=>zoomBy(.5),zout:()=>zoomBy(2),zkey:()=>zoomKey(),zall:()=>{const b=BUF[P.sample.id];if(b)setView(0,b.duration);},
-  untrim:()=>{const s=P.sample,buf=BUF[s.id];if(!buf||!s.b)return;snap();s.b[0]=0;s.b[s.b.length-1]=buf.duration;changed();toast('Trim reset · the whole sample is used');},
+  untrim:()=>{const s=P.sample,buf=BUF[s.id];if(!buf||!s.b)return;snap();delete s.early;delete s.tz;s.b[0]=0;s.b[s.b.length-1]=buf.duration;changed();toast('Trim reset · the whole sample is used');},
   crop:()=>{const s=P.sample,buf=BUF[s.id];if(!buf||!s.b)return;const a=s.b[0],z=s.b[s.b.length-1];if(a<.001&&z>buf.duration-.001){toast('Drag the first or last line in to trim, then crop');return;}
     snap();const sr=buf.sampleRate,i0=Math.floor(a*sr),i1=Math.min(buf.length,Math.ceil(z*sr)),nb=mkBuf(buf.getChannelData(0).slice(i0,i1),buf.getChannelData(1).slice(i0,i1),sr),id='s'+Date.now().toString(36);
     BUF[id]=nb;putBuf(id,nb);s.id=id;s.b=s.b.map(v=>Math.max(0,Math.min(nb.duration,v-a)));s.b[s.b.length-1]=nb.duration;VW.id=null;changed();toast('Cropped to '+fmtSec(nb.duration));},
@@ -1491,7 +1497,7 @@ document.addEventListener('input',e=>{const el=e.target;if(!el.dataset||!el.data
 setInterval(()=>{const o=$('#mgr');if(!o||!MFXN||!MFX().lim.on){if(o)o.textContent='';return;}const r=MFXN.comp.reduction;const v=typeof r==='number'?r:(r&&r.value)||0;o.textContent=v<-.1?v.toFixed(1)+' dB':'';},120);
 document.addEventListener('input',e=>{const el=e.target;if(el.dataset&&el.dataset.b){if(!fSnap){snap();fSnap=true;}const [o,k]=el.dataset.b.split('.'),v=+el.value;if(o==='k'){P.keys[P.sel][k]=v;liveUpd();}else if(o==='e'){P.banks[P.bank].env={...envOf(),[k]:v};}else if(o==='w'){P.banks[P.bank].ws[k]=v;liveUpd();}else if(o==='v'){P.vin[k]=v;P.vin.m='';if(VIN)VIN.port.postMessage(P.vin);$$('.vm button').forEach(b=>b.classList.remove('on'));}
     const out=document.querySelector(`output[data-o="${el.dataset.b}"]`);if(out)out.textContent=fmtB(el.dataset.b,v);save();return;}
-  if(el.id==='thr'){const s=P.sample,buf=BUF[s.id];if(!fSnap){snap();fSnap=true;}s.thr=+el.value;$('#thro').textContent=Math.round(s.thr*100)+'%';if(buf){s.chop='auto';s.b=chopIn(buf,'auto',s.b&&s.b[0],s.b&&s.b[s.b.length-1],s.thr);renderKeys();renderChop();drawWave();renderKeyP();}save();return;}
+  if(el.id==='thr'){const s=P.sample,buf=BUF[s.id];if(!fSnap){snap();fSnap=true;}s.thr=+el.value;$('#thro').textContent=Math.round(s.thr*100)+'%';if(buf){s.chop='auto';rechop(s,buf,'auto',s.thr);renderKeys();renderChop();drawWave();renderKeyP();}save();return;}
   if(el.id==='swing'){P.swing=+el.value;$('#swingv').textContent=P.swing+'%';save();}else if(el.id==='master'){P.master=+el.value;if(MG)MG.gain.value=P.master;mfxApply(MFXN);save();}});
 document.addEventListener('change',e=>{const el=e.target;if((el.dataset&&el.dataset.b)||el.id==='thr'){fSnap=false;if(el.id==='thr')changed();return;}
   if(el.id==='bpm'){P.bpm=Math.max(50,Math.min(200,Math.round(+el.value||92)));uiTrans();renderTape();save();}else if(el.id==='quant'){P.quant=el.value;save();}else if(el.id==='repq'){P.repQ=el.value;save();}
@@ -1822,7 +1828,7 @@ function pbRender(b){const sr=44100,K=b.kit||{},ps=Math.pow(2,(K.ps||0)/12),st=6
     if(hs){const h=(rnd()-.5)*hs;x+=h;y+=h;}
     L[i]=Math.tanh(x*1.25);R[i]=Math.tanh(y*1.25);pk=Math.max(pk,Math.abs(L[i]),Math.abs(R[i]));}
   const gn=.92/(pk||1);for(let i=0;i<n;i++){L[i]*=gn;R[i]*=gn;}return {L,R,sr};}
-async function pbPlay(i){const b=PB[i];if(!b)return;await audio();const o=pbRender(b);if(setSample(o.L,o.R,o.sr,b.title+' '+b.bpm)){BRK.cur='pb:'+i;const S=P.sample,buf=BUF[S.id];if(buf&&S.chop==='auto'){let t=S.thr??.35;while(S.b.length-1<12&&t>.05){t=+(t-.05).toFixed(2);S.b=chopIn(buf,'auto',S.b[0],S.b[S.b.length-1],t);}S.thr=t;changed();}}renderBrk();}
+async function pbPlay(i){const b=PB[i];if(!b)return;await audio();const o=pbRender(b);if(setSample(o.L,o.R,o.sr,b.title+' '+b.bpm)){BRK.cur='pb:'+i;const S=P.sample,buf=BUF[S.id];if(buf&&S.chop==='auto'){let t=S.thr??.35;while(S.b.length-1<12&&t>.05){t=+(t-.05).toFixed(2);rechop(S,buf,'auto',t,true);}S.thr=t;changed();}}renderBrk();}
 const BRK={src:'',id:'',title:'',list:null,err:'',q:'mp3',cur:'',busy:'',crate:[]};
 try{const o=JSON.parse(localStorage.getItem('samplecalc-breaks')||'{}');if(o.src)BRK.src=o.src;if(o.q)BRK.q=o.q;}catch(e){}
 const brkKeep=()=>{try{localStorage.setItem('samplecalc-breaks',JSON.stringify({src:BRK.src,q:BRK.q}));}catch(e){}};
@@ -1910,7 +1916,7 @@ document.fonts&&document.fonts.ready.then(()=>{renderAll();drawLcd();});
   sc.onload=function(){try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}};document.head.appendChild(sc);})();
 </script>
 <script>
-(function(){var B='1796844654',touched=false;addEventListener('pointerdown',function(){touched=true},{once:true,capture:true});
+(function(){var B='1796845046',touched=false;addEventListener('pointerdown',function(){touched=true},{once:true,capture:true});
   fetch(location.pathname,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="pc-build" content="(\d+)"/);
     if(!m||+m[1]<=+B)return;var k='pc-upd-'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}
     if(!touched)location.reload();else if(window.toast)toast('A new version of Pocket Chop is out · reload the page to get it');}).catch(function(){});})();
