@@ -623,6 +623,91 @@ input[type=range]::-moz-range-thumb{width:10px;height:18px;border-radius:0;borde
 }
 :root[data-phone] [data-act=sample][data-v=screen]{display:none!important}
 :root[data-phone] .pv[data-v=more] .sitelinks-foot{display:block!important;flex:none}:root[data-phone] .pv[data-v=more] #adBottom:not([hidden]){display:block!important;flex:none;margin:0}
+
+/* ===== phone Pads: waveform in the calculator + parameter pages ===== */
+:root[data-phone] .pv[data-v=pads]{justify-content:flex-start;align-items:stretch;gap:8px}
+:root[data-phone] .pv[data-v=pads] .calc{aspect-ratio:auto;flex:1 1 auto;min-height:0;width:100%;max-width:520px;align-self:center;padding:calc(var(--u)*2.4) calc(var(--u)*2.4) calc(var(--u)*2.4);gap:calc(var(--u)*1.4)}
+:root[data-phone] .pv[data-v=pads] .calc .lcd,:root[data-phone] .pv[data-v=pads] .calc .brand,:root[data-phone] .pv[data-v=pads] .calc .solarc{display:none}
+:root[data-phone] .pv[data-v=pads] .pmem{width:100%;max-width:520px;align-self:center}
+:root[data-phone] .pv[data-v=pads] .pmem .mk{height:34px}
+:root[data-phone] .calc .scr{flex:none;padding:5px 7px 6px;border-radius:calc(var(--u)*1.6);box-shadow:inset 0 2px 0 rgba(0,0,0,.25),0 0 0 calc(var(--u)*.5) var(--bodylo)}
+:root[data-phone] .calc .scrt{flex-wrap:nowrap;gap:6px;align-items:center;font-size:11px;height:22px;overflow:hidden}
+:root[data-phone] .calc .scrt #wl{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+:root[data-phone] .calc .scrt #wr,:root[data-phone] .calc .scrt .zl{display:none}
+:root[data-phone] .calc .vz{display:flex;gap:4px;flex:none}
+:root[data-phone] .calc .vz .seg button{height:22px;min-width:24px;padding:0 6px;font-size:11px}
+:root[data-phone] .calc .wave{height:clamp(58px,calc(100dvh * .13),130px);margin-top:4px}
+:root[data-phone] .calc .wov{height:7px;margin-top:4px}
+:root[data-phone] .calc .scr.empty .wave,:root[data-phone] .calc .scr.empty .wov,:root[data-phone] .calc .scr.empty .vz{display:none}
+:root[data-phone] .calc .scr.empty::after{content:"No sound yet · open the Sample tab to load one, or press ● to record from the mic";display:block;padding:14px 6px 12px;text-align:center;font:500 12px/1.35 var(--f);opacity:.85}
+:root[data-phone] .pv[data-v=smp] #howto{background:var(--disp);color:var(--dispink);padding:10px 12px;border-radius:12px;margin:0;flex:none}
+:root[data-phone] .pv[data-v=smp] #howto[hidden]{display:none}
+/* parameter pages */
+#pparm{display:none}
+:root[data-phone] #pparm{display:flex;flex-direction:column;gap:6px;flex:none;width:100%;max-width:520px;align-self:center;background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:6px 8px 8px}
+:root[data-phone] #pparm .pps{display:grid;grid-template-columns:repeat(3,1fr);flex:none}
+:root[data-phone] #pparm .pps button{height:30px;font-size:13px;padding:0}
+:root[data-phone] #pparm .ppb{height:var(--pph,112px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+:root[data-phone] #pparm .ppp{display:none}
+:root[data-phone][data-ppg=key] #pparm .ppp[data-p=key],:root[data-phone][data-ppg=smp] #pparm .ppp[data-p=smp],:root[data-phone][data-ppg=chop] #pparm .ppp[data-p=chop]{display:flex;flex-direction:column;gap:6px}
+:root[data-phone] #pparm .b,:root[data-phone] #pparm .seg button{height:30px;padding:0 9px;font-size:13px}
+:root[data-phone] #pparm .dl{display:none}
+/* key page */
+:root[data-phone] #pparm .keyrow{display:flex;flex-direction:column;gap:6px;border:0;margin:0;padding:0}
+:root[data-phone] #pparm .keyrow .kh{display:none}
+:root[data-phone] #pparm .keyrow .kopts{min-width:0;display:flex;flex-direction:column;gap:6px}
+:root[data-phone] #pparm .keyrow .kopts .sws{margin:0;gap:5px;flex-wrap:wrap}
+:root[data-phone] #pparm .keyrow .kopts .drk{gap:5px}
+:root[data-phone] #pparm .chro{font-size:0;gap:0}:root[data-phone] #pparm .chro .seg button{font-size:13px;height:30px;min-width:28px;padding:0 6px}:root[data-phone] #pparm .keyrow .kopts .sws .b{padding:0 8px}
+:root[data-phone] #pparm .keyrow .fds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 12px;flex:none}
+:root[data-phone] #pparm .fd{width:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l o" "i i";align-items:center;gap:0 4px;height:36px;justify-items:stretch}
+:root[data-phone] #pparm .fd span{grid-area:l;font-size:12px}
+:root[data-phone] #pparm .fd output{grid-area:o;text-align:right;font-size:12px}
+:root[data-phone] #pparm .fd input{grid-area:i;writing-mode:horizontal-tb;direction:ltr;width:100%;height:20px;margin:0}
+:root[data-phone] #pparm .fd input::-webkit-slider-runnable-track{width:auto;height:4px}
+:root[data-phone] #pparm .fd input::-webkit-slider-thumb{width:13px;height:22px;margin-top:-10px;margin-left:0}
+:root[data-skin=cute][data-phone] #pparm .fd input::-webkit-slider-thumb{width:18px;height:18px;margin-top:-8px;margin-left:0}
+/* sample page */
+:root[data-phone] #pparm .wsrow{display:block}
+:root[data-phone] #pparm #wsp{min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 12px}
+:root[data-phone] #pparm .envr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l o" "i i";gap:0 4px;height:36px;margin:0;font-size:12px;align-items:center}:root[data-phone] #pparm .envr span{grid-area:l}:root[data-phone] #pparm .envr output{grid-area:o;font-size:12px}
+:root[data-phone] #pparm .envr input{grid-area:i;height:20px;margin:0}
+:root[data-phone] #pparm .ovw{display:flex;align-items:center;gap:8px}
+:root[data-phone] #pparm .ovw .dl{display:inline;width:auto;min-width:0;font-size:12px}
+:root[data-phone] #pparm .ovw #ovhint{display:none}
+/* chop page */
+:root[data-phone] #pparm .ppp[data-p=chop] .drk{display:flex;flex-wrap:wrap;gap:8px 6px;align-items:center}
+:root[data-phone] #pparm #chopseg{display:grid;grid-template-columns:repeat(4,auto);flex:1 1 100%}
+:root[data-phone] #pparm .thr{flex:1 1 auto;display:flex;gap:6px}
+:root[data-phone] #pparm .thr input{flex:1;width:auto;min-width:60px}
+/* short phones: drop the pattern strip (it is on the Grid tab) and tighten */
+@media (max-height:700px) and (orientation:portrait){
+:root[data-phone] .pv[data-v=pads] .pmem{display:none}
+:root[data-phone] #pparm{padding:4px 6px 6px;gap:4px}
+:root[data-phone] #pparm .pps button{height:26px}
+:root[data-phone] .calc .wave{height:clamp(44px,calc(100dvh * .09),80px)}
+}
+@media (max-height:600px) and (orientation:portrait){
+:root[data-phone] .calc .wave{height:40px}
+:root[data-phone] .calc .scrt{height:20px}
+:root[data-phone] .pv[data-v=pads] .calc{gap:4px}
+:root[data-phone] .pv[data-v=pads] .calc .bkr .bk,:root[data-phone] .pv[data-v=pads] .calc .fnr .ck{min-height:0}
+}
+@media (orientation:landscape){
+:root[data-phone][data-ptab=pads] .pv[data-v=pads]{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:8px 10px;align-items:stretch}
+:root[data-phone] .pv[data-v=pads] .calc{grid-column:1;grid-row:1/3;max-width:none;width:auto;align-self:stretch;height:auto}
+:root[data-phone] .pv[data-v=pads] #pparm{grid-column:2;grid-row:1;max-width:none;min-height:0}
+:root[data-phone] .pv[data-v=pads] #pparm .ppb{height:auto;flex:1 1 auto;min-height:0}
+:root[data-phone] .pv[data-v=pads] .pmem{grid-column:2;grid-row:2;display:grid;grid-template-columns:repeat(8,1fr);max-width:none;gap:4px}
+:root[data-phone] .pv[data-v=pads] .pmem .mk{height:30px;font-size:13px}
+:root[data-phone] .pv[data-v=pads] .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"bk sc" "fn sc" "ky sc";column-gap:calc(var(--u)*2)}
+:root[data-phone] .pv[data-v=pads] .calc .bkr{grid-area:bk}:root[data-phone] .pv[data-v=pads] .calc .fnr{grid-area:fn}:root[data-phone] .pv[data-v=pads] .calc .keys{grid-area:ky}
+:root[data-phone] .pv[data-v=pads] .calc .scr{grid-area:sc;display:flex;flex-direction:column;min-height:0}
+:root[data-phone] .pv[data-v=pads] .calc .wave{flex:1 1 auto;height:auto;min-height:40px}
+:root[data-phone] .pv[data-v=pads] .calc .fnr .ck,:root[data-phone] .pv[data-v=pads] .calc .bkr button{font-size:10px}
+}
+@media (max-width:350px){:root[data-phone] #pparm .keyrow .kopts .sws{flex-wrap:nowrap;gap:3px}:root[data-phone] #pparm .keyrow .kopts .sws .b{padding:0 5px;font-size:12px}:root[data-phone] #pparm .chro .seg button{min-width:24px;padding:0 4px;font-size:12px}}
+:root[data-phone] .pv[data-v=smp] #chophint{display:none}
 </style>
 <style>
 .adslot{display:block;margin-top:10px;min-height:120px;overflow:hidden}
@@ -637,7 +722,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:18px;border-radius:0;borde
 }
 @media not all and (min-width:1181px) and (min-height:600px){#adSide,.cols .sitelinks{display:none!important}#adBottom:not([hidden]){margin:10px 12px 0}}
 </style>
-<meta name="pc-build" content="1796782148">
+<meta name="pc-build" content="1796783317">
 </head>
 <body>
 <script>
@@ -1070,7 +1155,7 @@ function dispState(){const pi=posInfo(),s=pi.s<0?0:pi.s,bar=Math.floor(s/16)+1,b
 function skinCols(){const r=document.documentElement;return {bg:css(r,'--disp'),ink:css(r,'--dispink'),ghost:css(r,'--ghost'),glow:css(r,'--glow')};}
 function drawLcd(){const cv=$('#lcdc'),dpr=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(!w)return;if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
   const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);const st=dispState(),c=skinCols();drawDisplay(g,0,0,w,h,{...c,...st,peaks:peaks(64)});}
-function emptyUI(on){const u=$('.smpu');if(!u||u.classList.contains('empty')===on)return;u.classList.toggle('empty',on);$('#howto').hidden=!on;if(!on)requestAnimationFrame(drawWave);}
+function emptyUI(on){const u=$('.smpu');if(!u||u.classList.contains('empty')===on)return;u.classList.toggle('empty',on);{const sc=$('.scr');if(sc)sc.classList.toggle('empty',on);}$('#howto').hidden=!on;if(!on&&document.documentElement.dataset.ptab==='smp'&&typeof phTab==='function')phTab('pads');if(!on)requestAnimationFrame(drawWave);}
 function drawWave(){emptyUI(!P.sample.id&&!CAP.on);const cv=$('#wavec'),dpr=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(!w)return;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
   const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);const c=skinCols(),s=P.sample,buf=BUF[s.id],mid=h/2;g.fillStyle=c.ink;
   const L=$('#wl'),R=$('#wr');
@@ -1664,7 +1749,7 @@ async function boot(){let saved=null;try{const j=await idb('readonly',st=>st.get
   for(const B of P.banks){const id=B.sample.id;if(id==='demo')BUF.demo=BUF.demo||demoKit();else if(id&&!BUF[id]){const b=await getBuf(id);if(b)BUF[id]=b;else B.sample=eBank().sample;}}
   renderAll();renderBrk();brkCrateLoad();if(!BRK.list&&!BRK.busy)brkFetchList();requestAnimationFrame(frame);
   window.__sc={get VO(){return VO;},brkFetchList,brkPlay,get P(){return P;},T,BUF,ACT,hit,release,play,stop,renderOff,eventsFor,VREC,VS,XP,plParse,stageDraw,FL,voice,chain,fsStart,fsStop,stageDrawAsp:(g,w,h,a)=>{const o=VS.aspect;VS.aspect=a;try{stageDraw(g,w,h);}finally{VS.aspect=o;}},get ac(){return ac;},get MG(){return MG;}};}
-const calcRO=new ResizeObserver(()=>{const c=$('#calc');c.style.setProperty('--u',(c.clientWidth/62).toFixed(3)+'px');drawLcd();});calcRO.observe($('#calc'));
+const calcRO=new ResizeObserver(()=>{const c=$('#calc');let u=c.clientWidth/62;c.style.setProperty('--u',u.toFixed(3)+'px');if(document.documentElement.hasAttribute('data-phone')){const k=c.querySelector('.keys');for(let i=0;i<3&&k.clientHeight;i++){u=Math.min(c.clientWidth/62,k.clientWidth/52,k.clientHeight/38);c.style.setProperty('--u',u.toFixed(3)+'px');}}drawLcd();});calcRO.observe($('#calc'));
 try{srcTab(localStorage.getItem('pc-src')||'pl')}catch(e){srcTab('pl')}
 $('#plurl').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();plLoad();}e.stopPropagation();});
 try{applyType(localStorage.getItem('pc-type')||'plex')}catch(e){applyType('plex')}
@@ -1679,14 +1764,18 @@ function phoneSetup(on){if(on===PHONE)return;PHONE=on;const r=document.documentE
   if(on){let sh=$('#phone');if(!sh){sh=document.createElement('div');sh.id='phone';sh.innerHTML='<div class="pbar"></div>'+PTABS.map(t=>`<div class="pv" data-v="${t[0]}"></div>`).join('')+'<nav class="ptabs">'+PTABS.map(([v,l,ic])=>`<button data-act="ptab" data-v="${v}"><i aria-hidden="true">${ic}</i>${l}</button>`).join('')+'</nav>';document.body.appendChild(sh);}
     const mv=(el,dst)=>{if(typeof el==='string')el=$(el);if(!el)return;const ph=document.createComment('pc');el.parentNode.insertBefore(ph,el);PHM.push([el,ph]);sh.querySelector(dst).appendChild(el);};
     mv('.top .logo','.pbar');mv('#playb','.pbar');mv('#recb','.pbar');mv($('#bpm').parentNode,'.pbar');
-    mv('#calc','[data-v=pads]');if(!$('#pmem'))sh.querySelector('[data-v=pads]').insertAdjacentHTML('beforeend','<div class="pmem" id="pmem" role="group" aria-label="Patterns"></div>');try{renderMem()}catch(e){}
-    mv('.colm>.smpu','[data-v=smp]');mv('#srcp','[data-v=smp]');
-    mv($('#grid').closest('.panel'),'[data-v=grid]');
-    mv('#modeseg','[data-v=song]');mv('#tape','[data-v=song]');
-    mv('header.top','[data-v=more]');mv('.trans','[data-v=more]');mv('#vinp','[data-v=more]');mv('#adBottom','[data-v=more]');mv('.sitelinks-foot','[data-v=more]');
+    mv('#calc','.pv[data-v=pads]');mv('#howto','.pv[data-v=smp]');mv('.scr','#calc');{const c=$('#calc'),sc=c.querySelector(':scope>.scr');c.insertBefore(sc,c.querySelector('.lcd'));}
+    if(!$('#pparm'))sh.querySelector('.pv[data-v=pads]').insertAdjacentHTML('beforeend','<div id="pparm"><div class="seg pps" role="tablist"><button data-act="ppg" data-v="key">Key</button><button data-act="ppg" data-v="smp">Sample</button><button data-act="ppg" data-v="chop">Chop</button></div><div class="ppb"><div class="ppp" data-p="key"></div><div class="ppp" data-p="smp"></div><div class="ppp" data-p="chop"></div></div></div>');
+    mv('#keyp','.ppp[data-p=key]');mv('.deck .wsrow','.ppp[data-p=smp]');mv('.ovw','.ppp[data-p=smp]');mv($('#chopseg').closest('.drk'),'.ppp[data-p=chop]');
+    {let g='key';try{g=localStorage.getItem('pc-ppg')||'key'}catch(e){}ppg(g);}if(!$('#pmem'))sh.querySelector('.pv[data-v=pads]').insertAdjacentHTML('beforeend','<div class="pmem" id="pmem" role="group" aria-label="Patterns"></div>');try{renderMem()}catch(e){}
+    mv('.colm>.smpu','.pv[data-v=smp]');mv('#srcp','.pv[data-v=smp]');
+    mv($('#grid').closest('.panel'),'.pv[data-v=grid]');
+    mv('#modeseg','.pv[data-v=song]');mv('#tape','.pv[data-v=song]');
+    mv('header.top','.pv[data-v=more]');mv('.trans','.pv[data-v=more]');mv('#vinp','.pv[data-v=more]');mv('#adBottom','.pv[data-v=more]');mv('.sitelinks-foot','.pv[data-v=more]');
     r.dataset.phone='';let t='pads';try{t=localStorage.getItem('pc-ptab')||'pads'}catch(e){}phTab(t);}
-  else{while(PHM.length){const [el,ph]=PHM.pop();ph.parentNode.insertBefore(el,ph);ph.remove();}delete r.dataset.phone;delete r.dataset.ptab;requestAnimationFrame(()=>{try{drawWave();drawLcd();}catch(e){}});}}
-ACT.ptab=d=>phTab(d.v);
+  else{while(PHM.length){const [el,ph]=PHM.pop();ph.parentNode.insertBefore(el,ph);ph.remove();}delete r.dataset.phone;delete r.dataset.ptab;delete r.dataset.ppg;requestAnimationFrame(()=>{try{drawWave();drawLcd();}catch(e){}});}}
+function ppg(v){if(!['key','smp','chop'].includes(v))v='key';document.documentElement.dataset.ppg=v;try{localStorage.setItem('pc-ppg',v)}catch(e){}$$('#pparm .pps button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));}
+ACT.ptab=d=>phTab(d.v);ACT.ppg=d=>ppg(d.v);
 phoneSetup(PHQ.matches);PHQ.addEventListener('change',e=>phoneSetup(e.matches));
 boot();
 document.fonts&&document.fonts.ready.then(()=>{renderAll();drawLcd();});
@@ -1702,7 +1791,7 @@ document.fonts&&document.fonts.ready.then(()=>{renderAll();drawLcd();});
   sc.onload=function(){try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}};document.head.appendChild(sc);})();
 </script>
 <script>
-(function(){var B='1796782148',touched=false;addEventListener('pointerdown',function(){touched=true},{once:true,capture:true});
+(function(){var B='1796783317',touched=false;addEventListener('pointerdown',function(){touched=true},{once:true,capture:true});
   fetch(location.pathname,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="pc-build" content="(\d+)"/);
     if(!m||+m[1]<=+B)return;var k='pc-upd-'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}
     if(!touched)location.reload();else if(window.toast)toast('A new version of Pocket Chop is out · reload the page to get it');}).catch(function(){});})();
