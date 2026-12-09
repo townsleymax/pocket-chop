@@ -723,6 +723,8 @@ input[type=range]::-moz-range-thumb{width:10px;height:18px;border-radius:0;borde
 :root[data-chrome=flat] .mfc{border-color:var(--c-line)}
 :root[data-phone] .pv[data-v=more] #mfxp{flex:none}
 :root[data-phone] #mfxp .envr{height:30px}
+:root[data-chrome=flat] .dbox,.dbox{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+:root[data-phone] .dlg{padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
 </style>
 <style>
 .adslot{display:block;margin-top:10px;min-height:120px;overflow:hidden}
@@ -737,7 +739,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:18px;border-radius:0;borde
 }
 @media not all and (min-width:1181px) and (min-height:600px){#adSide,.cols .sitelinks{display:none!important}#adBottom:not([hidden]){margin:10px 12px 0}}
 </style>
-<meta name="pc-build" content="1796786094">
+<meta name="pc-build" content="1796786699">
 </head>
 <body>
 <script>
@@ -1847,7 +1849,7 @@ document.fonts&&document.fonts.ready.then(()=>{renderAll();drawLcd();});
   sc.onload=function(){try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}};document.head.appendChild(sc);})();
 </script>
 <script>
-(function(){var B='1796786094',touched=false;addEventListener('pointerdown',function(){touched=true},{once:true,capture:true});
+(function(){var B='1796786699',touched=false;addEventListener('pointerdown',function(){touched=true},{once:true,capture:true});
   fetch(location.pathname,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="pc-build" content="(\d+)"/);
     if(!m||+m[1]<=+B)return;var k='pc-upd-'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}
     if(!touched)location.reload();else if(window.toast)toast('A new version of Pocket Chop is out · reload the page to get it');}).catch(function(){});})();
