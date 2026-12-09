@@ -781,7 +781,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:18px;border-radius:0;borde
 :root[data-phone] .sitelinks-top{display:none!important}
 @media not all and (min-width:1181px) and (min-height:600px){#adSide,.sitelinks-top{display:none!important}#adBottom:not([hidden]){margin:10px 12px 0}}
 </style>
-<meta name="pc-build" content="1796799302">
+<meta name="pc-build" content="1796799736">
 </head>
 <body>
 <script>
@@ -1061,7 +1061,8 @@ const FC=new Map();function fadeCurve(l){const k=Math.round(l*1e4);let c=FC.get(
 const OVH={layer:'Hits ring out over each other.',cut:'Each new hit stops the one playing: a clean chopped-break feel.',groups:'Only keys in the same group stop each other (set a key’s group below).'};
 const ovOf=b=>{const B=P.banks[b]||P.banks[P.bank];return B.ov||(B.keys.some(p=>p.grp)?'groups':'layer');};
 const envOf=(b)=>{const B=P.banks&&P.banks[b??P.bank],e=(B&&B.env)||P.env||{};return {a:e.a??3,r:e.r??15};};
-function liveUpd(){if(!ac)return;const t=ac.currentTime;for(const x of VO){if(x.end<=t||(x.cut!=null&&x.cut<=t)||!x.pn)continue;const B=P.banks[x.k>>4]||P.banks[0],p=B.keys[x.k&15],W=B.ws||{tune:0,fine:0,gain:1,pan:0};
+function liveUpd(){if(!ac)return;const t=ac.currentTime;
+  if(PV.src&&PV.pn){const W=P.banks[P.bank].ws||{tune:0,fine:0,gain:1,pan:0},nr=pvRate();try{if(t>PV.pt){PV.bp+=(t-PV.pt)*PV.rate;PV.pt=t;}PV.rate=nr;PV.src.playbackRate.setTargetAtTime(nr,t,.012);PV.pn.pan.setTargetAtTime(Math.max(-1,Math.min(1,W.pan)),t,.012);PV.lv.gain.setTargetAtTime(W.gain,t,.012);}catch(e){}}for(const x of VO){if(x.end<=t||(x.cut!=null&&x.cut<=t)||!x.pn)continue;const B=P.banks[x.k>>4]||P.banks[0],p=B.keys[x.k&15],W=B.ws||{tune:0,fine:0,gain:1,pan:0};
   const nr=Math.pow(2,(p.tune+W.tune+(x.semi||0)+(p.fine+W.fine)/100)/12);
   try{if(Math.abs(nr-x.rate)>1e-6&&t>x.aEnd&&!x.fixed&&x.cut==null){x.bp+=Math.max(0,t-x.pt)*x.rate;x.pt=t;x.rate=nr;const sEnd=t+Math.max(.005,(x.dur-x.bp)/nr),fo=Math.max(.003,Math.min(x.rl,(sEnd-t)*.85));
       x.g.gain.cancelScheduledValues(t);x.g.gain.setValueAtTime(x.lvl,t);x.g.gain.setValueAtTime(x.lvl,sEnd-fo);x.g.gain.setValueCurveAtTime(fadeCurve(x.lvl),sEnd-fo,fo);x.end=sEnd;x.src.stop(sEnd+.02);}
@@ -1216,10 +1217,12 @@ function release(k){if(CHN[k]){chRelease(k);return;}k=HL[k]??G(k);releaseG(k);}
 function releaseG(k){for(const l in HL)if(HL[l]===k)delete HL[l];const h=HELD[k];delete HELD[k];if(!ac)return;const now=ac.currentTime;for(const x of VO)if(x.k===k&&x.gate&&x.when<=now+.01)kill(x,Math.max(now,x.when+.005));
   if(h&&h.ev){h.ev.l=Math.max(.25,+((now-h.t)/sd()).toFixed(2));save();}}
 function preview(){audio().then(()=>{if(PV.src){pvStop();return;}const buf=BUF[P.sample.id];if(!buf){toast('No sample yet');return;}
-  const src=ac.createBufferSource(),g=ac.createGain(),w=ac.currentTime+.02;src.buffer=buf;g.gain.setValueAtTime(0,w);g.gain.linearRampToValueAtTime(.8,w+.004);src.connect(g);g.connect(VBUS);src.start(w);
-  Object.assign(PV,{src,g,t0:w,tap:false});src.onended=()=>{if(PV.src===src)pvStop();};uiFn();renderChop();});}
+  const W=P.banks[P.bank].ws||{tune:0,fine:0,gain:1,pan:0},rate=pvRate(),src=ac.createBufferSource(),g=ac.createGain(),pn=ac.createStereoPanner(),lv=ac.createGain(),w=ac.currentTime+.02;src.buffer=buf;src.playbackRate.value=rate;
+  pn.pan.value=Math.max(-1,Math.min(1,W.pan));lv.gain.value=W.gain;g.gain.setValueAtTime(0,w);g.gain.linearRampToValueAtTime(.8,w+.004);src.connect(g);g.connect(pn);pn.connect(lv);lv.connect(VBUS);src.start(w);
+  Object.assign(PV,{src,g,pn,lv,t0:w,pt:w,bp:0,rate,tap:false});src.onended=()=>{if(PV.src===src)pvStop();};uiFn();renderChop();});}
 function pvStop(){if(PV.src){const s=PV.src,g=PV.g;PV.src=null;try{const n=ac.currentTime+LEAD;g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(g.gain.value,n);g.gain.linearRampToValueAtTime(0,n+.02);s.stop(n+.025);}catch(e){}}uiFn();renderChop();}
-const pvPos=()=>PV.src?Math.max(0,ac.currentTime-PV.t0-(ac.outputLatency||0)):null;
+const pvRate=()=>{const W=P.banks[P.bank].ws||{tune:0,fine:0};return Math.pow(2,(W.tune+W.fine/100)/12);};
+const pvPos=()=>PV.src?Math.max(0,PV.bp+(ac.currentTime-(ac.outputLatency||0)-PV.pt)*(PV.rate||1)):null;
 function addCut(at){const s=P.sample,buf=BUF[s.id];if(!buf||!s.b)return false;const d=buf.duration;if(at<=s.b[0]+.01||at>=s.b[s.b.length-1]-.01)return false;
   if(s.b.length>=17){toast('All 16 keys are cut · Alt-click a line to free one');return false;}if(s.b.some(v=>Math.abs(v-at)<.015))return false;s.b.push(at);s.b.sort((a,b)=>a-b);if(s.chop!=='live')s.chop='manual';return true;}
 function liveCut(){const at=pvPos(),s=P.sample,buf=BUF[s.id];if(at==null||!buf)return;
@@ -1861,7 +1864,7 @@ async function boot(){let saved=null;try{const j=await idb('readonly',st=>st.get
   P=bindP(saved||fresh());
   for(const B of P.banks){const id=B.sample.id;if(id==='demo')BUF.demo=BUF.demo||demoKit();else if(id&&!BUF[id]){const b=await getBuf(id);if(b)BUF[id]=b;else B.sample=eBank().sample;}}
   renderAll();renderBrk();brkCrateLoad();if(!BRK.list&&!BRK.busy)brkFetchList();requestAnimationFrame(frame);
-  window.__sc={get VO(){return VO;},brkFetchList,brkPlay,get P(){return P;},T,BUF,ACT,hit,release,play,stop,renderOff,eventsFor,VREC,VS,XP,plParse,stageDraw,FL,voice,chain,fsStart,fsStop,stageDrawAsp:(g,w,h,a)=>{const o=VS.aspect;VS.aspect=a;try{stageDraw(g,w,h);}finally{VS.aspect=o;}},get ac(){return ac;},get MG(){return MG;}};}
+  window.__sc={get VO(){return VO;},get PV(){return PV;},pvPos:()=>pvPos(),brkFetchList,brkPlay,get P(){return P;},T,BUF,ACT,hit,release,play,stop,renderOff,eventsFor,VREC,VS,XP,plParse,stageDraw,FL,voice,chain,fsStart,fsStop,stageDrawAsp:(g,w,h,a)=>{const o=VS.aspect;VS.aspect=a;try{stageDraw(g,w,h);}finally{VS.aspect=o;}},get ac(){return ac;},get MG(){return MG;}};}
 const calcRO=new ResizeObserver(()=>{const c=$('#calc');let u=c.clientWidth/62;c.style.setProperty('--u',u.toFixed(3)+'px');if(document.documentElement.hasAttribute('data-phone')){const k=c.querySelector('.keys');for(let i=0;i<3&&k.clientHeight;i++){u=Math.min(c.clientWidth/62,k.clientWidth/52,k.clientHeight/38);c.style.setProperty('--u',u.toFixed(3)+'px');}}drawLcd();});calcRO.observe($('#calc'));
 try{srcTab(localStorage.getItem('pc-src')||'pl')}catch(e){srcTab('pl')}
 $('#plurl').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();plLoad();}e.stopPropagation();});
@@ -1904,7 +1907,7 @@ document.fonts&&document.fonts.ready.then(()=>{renderAll();drawLcd();});
   sc.onload=function(){try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}};document.head.appendChild(sc);})();
 </script>
 <script>
-(function(){var B='1796799302',touched=false;addEventListener('pointerdown',function(){touched=true},{once:true,capture:true});
+(function(){var B='1796799736',touched=false;addEventListener('pointerdown',function(){touched=true},{once:true,capture:true});
   fetch(location.pathname,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="pc-build" content="(\d+)"/);
     if(!m||+m[1]<=+B)return;var k='pc-upd-'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}
     if(!touched)location.reload();else if(window.toast)toast('A new version of Pocket Chop is out · reload the page to get it');}).catch(function(){});})();
