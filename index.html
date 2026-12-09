@@ -93,6 +93,7 @@ input[type=range].h{width:96px;accent-color:var(--acc)}
 .scr{border-radius:12px;background:var(--disp);color:var(--dispink);padding:8px 10px;box-shadow:inset 0 2px 0 rgba(0,0,0,.2)}
 .scrt{display:flex;justify-content:space-between;gap:10px;font:600 13px/1.2 var(--fd);white-space:nowrap}
 .scrt span:last-child{overflow:hidden;text-overflow:ellipsis}
+.scrt>#wl,.scrt>#wr{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.scrt>.vz{flex:none}
 .wave{position:relative;height:clamp(110px,15vw,170px);margin-top:4px}
 .howto{margin-top:6px;font:400 13px/1.4 var(--f);color:var(--dispink)}.howto .ht{display:block;font:600 calc(15px * var(--rs))/1.2 var(--ro);margin-bottom:6px}
 .howto ol{margin:0;padding:0;list-style:none;counter-reset:h;display:grid;gap:5px}.howto li{counter-increment:h;display:flex;align-items:center;gap:8px}
@@ -145,14 +146,15 @@ input[type=range].h{width:96px;accent-color:var(--acc)}
 .tape h3{font:600 16px/1.2 var(--fd);margin:0 0 8px;display:flex;justify-content:space-between;color:#26231f}
 .tape h3 small{font:500 13px var(--mono);color:#6d675c}
 .tl{list-style:none;margin:0;padding:0}
-.tl li{display:grid;grid-template-columns:2em 1.6em 1em 26px 1.8em 26px minmax(0,1fr) 26px 26px 26px;align-items:center;gap:2px;height:30px;border-radius:4px;padding:0 2px}
+.tl li{display:grid;grid-template-columns:1.8em 1.4em .9em 22px 1.7em 22px minmax(3.2em,1fr) 22px 22px 22px;align-items:center;gap:1px;height:30px;border-radius:4px;padding:0 2px 0 7px;box-sizing:border-box;min-width:0}
+.tl li .tb2{min-width:0;width:22px;padding:0}
 .tl li.sel{background:#f1e7cf}
 .tl li.play,:root .tl li.play{background:color-mix(in srgb,#2fbf4f 38%,transparent)!important;box-shadow:inset 4px 0 0 #2fbf4f}
 .tl .no{color:#8b8477}
 .tl select{appearance:none;-webkit-appearance:none;border:0;background:none;text-align:center;font:600 15px var(--mono);padding:0;height:28px;cursor:pointer}
 .tb2{border:0;background:none;width:26px;height:28px;border-radius:4px;font:600 14px var(--mono);color:#4b463e;padding:0}
 .tb2:hover{background:#e9e2d2}
-.tl .bars{color:#8b8477;text-align:right;padding-right:4px;white-space:nowrap}
+.tl .bars{color:#8b8477;text-align:right;padding-right:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tsum{border-top:1px dashed #b9b2a2;margin-top:6px;padding-top:6px;display:flex;justify-content:space-between;font-weight:600}
 .tbtn{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .tbtn button{height:36px;border:1px solid #cfc8b8;border-radius:6px;background:#fff;font:500 13px var(--f);padding:0 10px;color:#26231f}
@@ -492,7 +494,8 @@ input[type=range]::-moz-range-thumb{width:10px;height:18px;border-radius:0;borde
 .colm .keyrow .kh .dl{min-width:0}
 .colm .keyrow .kh b{font-size:18px}
 .colm .keyrow .kopts{grid-column:2;min-width:0;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
-.colm .keyrow .kopts .sws{gap:4px;flex-wrap:nowrap}.colm .keyrow .kopts .b{height:20px;padding:0 6px;font-size:11px}
+.colm .keyrow .kopts .sws{gap:4px;flex-wrap:wrap}
+@media (max-width:1420px){.colm #wsp,.colm .keyrow .fds{grid-template-columns:repeat(2,minmax(0,1fr))!important}.colm .deck .envr,.colm .keyrow .fd{white-space:nowrap}}.colm .keyrow .kopts .b{height:20px;padding:0 6px;font-size:11px}
 .colm .keyrow .kopts .drk .seg button{height:20px;padding:0 6px}
 .colm .keyrow .chro{font-size:11px}.colm .keyrow .chro .seg button{height:20px;min-width:22px}
 .colm .keyrow .fds{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px 10px}
@@ -762,6 +765,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:18px;border-radius:0;borde
 #mfxp .vm button{height:28px}
 }
 @media (min-width:1181px) and (min-height:600px){:root:not([data-phone]) :is(#vinp,#mfxp) h3 small{display:none}}
+@media (min-width:1181px) and (min-height:600px) and (max-height:800px){:root:not([data-big]) .colm>.smpu{flex:none!important;overflow:visible;min-height:0}:root:not([data-big]) .colm>.panel{flex:1 1 auto;min-height:0}:root:not([data-big]) .colm>.panel .gw{flex:1 1 0;min-height:calc(24px + 6 * 16px * var(--gz,1));overflow:auto}:root:not([data-big]) .colm>.panel .grid{flex:none;min-height:0;grid-template-rows:20px repeat(var(--rows,16),calc(16px * var(--gz,1)))}}
 @media (min-width:1181px) and (min-height:600px) and (max-height:780px){#mfxp .mfc .envr{height:19px}#mfxp .mft{height:20px}#mfxp .vm button{height:24px}#mfxp .vm{margin-bottom:5px}#mfxp .mfx{gap:4px}#mfxp .mfc{padding:3px 8px 2px}}
 
 .phhow{margin:8px 0;padding-left:20px;display:grid;gap:10px}.phhow li{line-height:1.4}.phhow .drow{margin:6px 0 0}
@@ -781,7 +785,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:18px;border-radius:0;borde
 :root[data-phone] .sitelinks-top{display:none!important}
 @media not all and (min-width:1181px) and (min-height:600px){#adSide,.sitelinks-top{display:none!important}#adBottom:not([hidden]){margin:10px 12px 0}}
 </style>
-<meta name="pc-build" content="1796845046">
+<meta name="pc-build" content="1796846056">
 </head>
 <body>
 <script>
@@ -832,7 +836,7 @@ window.PCLOGO=(function(){
   <div class="grp"><button class="b" id="playb" data-act="play" title="Play / stop (space)">▶ Play</button><button class="b rec" id="recb" data-act="rec" title="Record what you play into the pattern">● Rec</button></div>
   <div class="seg" id="modeseg"><button data-act="mode" data-v="pat">Pattern</button><button data-act="mode" data-v="song">Song</button></div>
   <div class="grp"><span>BPM</span><button class="b" data-act="bpm" data-v="-1">−</button><input class="numin" id="bpm" type="number" min="50" max="200" step="1" aria-label="Tempo"><button class="b" data-act="bpm" data-v="1">+</button></div>
-  <div class="grp"><span>Swing</span><input class="h" id="swing" type="range" min="50" max="75" step="1" aria-label="Swing"><b id="swingv"></b></div>
+  <div class="grp"><span>Swing</span><input class="h" id="swing" type="range" min="50" max="75" step="1" aria-label="Swing" title="Pushes the off-beats late. Swings 16ths, or 8ths when the pattern has no off-beat 16ths"><b id="swingv"></b></div>
   <div class="grp"><span>Quantize</span><select class="b" id="quant" aria-label="Quantize recording"><option>off</option><option>1/32</option><option>1/16</option><option>1/8</option><option>1/4</option></select></div>
   <div class="grp"><button class="b" id="metb" data-act="metro" title="Metronome (not recorded)">Click</button><button class="b" id="cinb" data-act="cin" title="Count in: one bar of clicks before Play or Rec starts">Count</button><button class="b" id="repb" data-act="rep" title="Hold a key while playing to repeat it">Repeat</button><select class="b" id="repq" aria-label="Repeat rate"><option>1/32</option><option>1/16</option><option>1/8</option><option>1/4</option></select></div>
   <div class="grp"><span>Volume</span><input class="h" id="master" type="range" min="0" max="1.2" step=".01" aria-label="Master volume"></div>
@@ -1174,7 +1178,9 @@ function plUi(){const b=$('#plrec');if(!b)return;const on=CAP.on&&(CAP.kind==='t
 const T={playing:false,rec:false,next:0,pos:null,timer:0,hist:[],queue:null,once:false,onEnd:null,take:false,endAt:0};
 const sd=()=>60/P.bpm/4;
 const plen=pi=>P.pats[pi].len*16;
-const swOff=s=>s%2?sd()*(2*P.swing/100-1):0;
+// swing the off-beat 16ths; a pattern with no off-beat 16ths swings its off-beat 8ths instead, so Swing always does something
+const swU=pt=>pt&&pt.ev&&pt.ev.length&&!pt.ev.some(e=>e.s%2)?2:1;
+const swOff=(s,pt)=>{const u=swU(pt),x=s%(2*u),w=P.swing/100;if(!x)return 0;const m=x<u?x/u*2*u*w:2*u*w+(x-u)/u*2*u*(1-w);return (m-x)*sd();};
 function play(fromLine,noCin){audio().then(()=>{if(T.playing)stop();const now=ac.currentTime;T.playing=true;T.take=false;T.next=now+.08;T.hist=[];T.queue=null;T.endAt=0;T.cinEnd=0;T.cinO=[];
   if(P.cin&&!noCin){const bt=sd()*4;for(let i=0;i<4;i++)T.cinO.push(click(T.next+i*bt,i===0));T.cinAt=T.next;T.next+=bt*4;T.cinEnd=T.next;}
   T.pos=P.mode==='song'?{e:Math.max(0,Math.min(P.song.length-1,fromLine??P.songSel)),r:0,s:0}:{p:P.cur,s:0};if(P.mode==='song'&&!P.song.length){T.playing=false;toast('The song is empty · add a line');return;}
@@ -1188,7 +1194,7 @@ function tick(){if(!T.playing)return;const sdur=sd();
     T.pos.s++;if(T.pos.s>=plen(pi)){T.pos.s=0;
       if(P.mode==='song'){T.pos.r++;const en=P.song[T.pos.e];if(!en||T.pos.r>=en.n){T.pos.r=0;T.pos.e++;if(T.pos.e>=P.song.length){if(T.once&&--T.once<=0){T.endAt=T.next+2;}T.pos.e=0;}}}
       else if(T.queue!=null){T.pos.p=T.queue;P.cur=T.queue;T.queue=null;P.page=0;setTimeout(()=>{renderMem();renderGrid();},Math.max(0,(t+sdur-ac.currentTime)*1000));}}}}
-function stepAt(pi,s,t){const pat=P.pats[pi],sdur=sd(),ts=t+swOff(s);
+function stepAt(pi,s,t){const pat=P.pats[pi],sdur=sd(),ts=t+swOff(s,pat);
   if(P.metro&&s%4===0)click(t,s%16===0);
   const rep=P.rep&&T.playing?held():[];
   for(const ev of pat.ev){if(ev.s!==s)continue;if(ev.skip!=null){if(Math.abs(ev.skip-t)<.002){delete ev.skip;continue;}if(ev.skip<t-1)delete ev.skip;}
@@ -1536,7 +1542,7 @@ async function openProject(f){try{const z=unzip(await f.arrayBuffer()),j=z['song
 /* ---------- rendering audio offline ---------- */
 function eventsFor(what){// [{t,k,v,l}] and the length in seconds
   const sdur=sd(),out=[];let t=0;const lines=what==='song'?P.song:Array.from({length:+what||1},()=>({p:P.cur,n:1}));
-  for(const l of lines)for(let r=0;r<l.n;r++){const pt=P.pats[l.p],len=pt.len*16;for(const e of pt.ev)if(audible(e.k)&&!bmut(pt,e.k))out.push({t:t+e.s*sdur+swOff(e.s)+(e.o||0)*sdur,k:e.k,v:e.v,l:(e.l||1)*sdur*.95,p:e.p});t+=len*sdur;}
+  for(const l of lines)for(let r=0;r<l.n;r++){const pt=P.pats[l.p],len=pt.len*16;for(const e of pt.ev)if(audible(e.k)&&!bmut(pt,e.k))out.push({t:t+e.s*sdur+swOff(e.s,pt)+(e.o||0)*sdur,k:e.k,v:e.v,l:(e.l||1)*sdur*.95,p:e.p});t+=len*sdur;}
   out.sort((a,b)=>a.t-b.t);return {ev:out,dur:t};}
 async function renderOff(what,prog){const sr=(ac&&ac.sampleRate)||48000,{ev,dur}=eventsFor(what),tail=2.5,oc=new OfflineAudioContext(2,Math.ceil((dur+tail)*sr),sr);
   if(wlOk||vinOn())try{await oc.audioWorklet.addModule('sc-worklet.js');}catch(e){}
@@ -1916,7 +1922,7 @@ document.fonts&&document.fonts.ready.then(()=>{renderAll();drawLcd();});
   sc.onload=function(){try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}};document.head.appendChild(sc);})();
 </script>
 <script>
-(function(){var B='1796845046',touched=false;addEventListener('pointerdown',function(){touched=true},{once:true,capture:true});
+(function(){var B='1796846056',touched=false;addEventListener('pointerdown',function(){touched=true},{once:true,capture:true});
   fetch(location.pathname,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="pc-build" content="(\d+)"/);
     if(!m||+m[1]<=+B)return;var k='pc-upd-'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}
     if(!touched)location.reload();else if(window.toast)toast('A new version of Pocket Chop is out · reload the page to get it');}).catch(function(){});})();
