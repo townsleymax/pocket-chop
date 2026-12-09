@@ -785,7 +785,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:18px;border-radius:0;borde
 :root[data-phone] .sitelinks-top{display:none!important}
 @media not all and (min-width:1181px) and (min-height:600px){#adSide,.sitelinks-top{display:none!important}#adBottom:not([hidden]){margin:10px 12px 0}}
 </style>
-<meta name="pc-build" content="1796846056">
+<meta name="pc-build" content="1796846233">
 </head>
 <body>
 <script>
@@ -1578,7 +1578,7 @@ const SW={alu:['#d9d5c9','#4a4a48','#b8c0a0'],led:['#1c1c1c','#e8a33a','#120a02'
 function swatches(){$$('#dbox [data-sw]').forEach(i=>{const [b,o,d]=SW[i.dataset.sw];i.style.background=`linear-gradient(${d} 0 30%,${b} 30% 70%,${o} 70%)`;});}
 
 /* ---------- share video: a calculator stage, recorded with the sound ---------- */
-const VS={aspect:'story',src:'song',title:'',np:'8',ns:'1',bg:'clouds',tint:'skin',pulse:'1'};
+const VS={aspect:'story',src:'song',title:'',np:'8',ns:'1',bg:'clouds',tint:'skin',pulse:'0'};
 const TINTS={skin:['Skin',null],blue:['Blue','#2f62c8'],purple:['Purple','#6a3fb8'],pink:['Pink','#d6408c'],red:['Red','#c43a32'],green:['Green','#2f8a4e'],night:['Ink','#1d2340'],
   sky:['Sky','#9cc8ee'],lilac:['Lilac','#c4b2ea'],blush:['Blush','#f2b6cd'],mint:['Mint','#a6dfc4'],peach:['Peach','#f6c79e'],butter:['Butter','#efdf96']};
 const tintCol=()=>{const t=TINTS[VS.tint];return t&&t[1]?t[1]:css(document.documentElement,'--bg');};
@@ -1732,7 +1732,7 @@ function shareDlg(result){if(!(result&&result.blob))result=null;const seg=(k,opt
     ${VS.src==='live'?'':`<div class="drow"><label>Length</label>${VS.src==='song'?seg('ns',[['1','Once'],['2','×2'],['3','×3'],['4','×4']]):seg('np',[['4','×4'],['8','×8'],['16','×16'],['32','×32'],['64','×64']])}<span class="hint" style="margin:0">${fmtT(vLen())}</span></div>`}
     <div class="drow"><label>Scene</label>${seg('bg',Object.entries(SCN))}</div>
     <div class="drow" style="align-items:flex-start"><label>Colour</label><div class="tints">${Object.entries(TINTS).map(([k,[l,c]])=>`<button class="tnt${VS.tint===k?' on':''}" data-vk="tint" data-vv="${k}" title="${l}" aria-label="${l}"><i style="background:${c||'var(--bg)'}"></i>${l}</button>`).join('')}</div></div>
-    <div class="drow"><label>Beat</label>${seg('pulse',[['1','Flash on hits'],['0','Steady']])}</div>
+    <div class="drow"><label>Beat</label>${seg('pulse',[['0','Steady'],['1','Flash on hits']])}</div>
     <div class="drow"><label for="vtitle">Title</label><input id="vtitle" class="numin" style="width:100%;text-align:left;padding:0 10px" maxlength="40" value="${esc(VS.title||P.name)}"></div>
     <div class="drow"><button class="b acc" id="vgo">● Record video</button><button class="b" id="vfs" title="Show the video full screen, to perform or screen-record. Esc to leave.">⛶ Full screen</button><button class="b" data-act="close">Close</button></div>
     <p class="hint">${VS.src==='live'?'Recording starts, the dialog gets out of the way, and everything you play is filmed. Press Stop when you are done.':VS.src==='song'?'Plays the song tape from line 1 to the end'+(+VS.ns>1?', '+VS.ns+' times through':'')+', then stops by itself. Live has no time limit.':'Plays pattern '+LET[P.cur]+' '+VS.np+' times, then stops. Live has no time limit.'}${VTYPE?'':' This browser cannot record video.'}</p>`}</div>${result?'':`<div class="shs"><label>Skin</label><div class="skins">${Object.entries(SKINS).map(([k,[l]])=>`<button class="skn${P.skin===k?' on':''}" data-vsk="${k}"><i data-sw="${k}"></i>${l}</button>`).join('')}</div></div>`}</div>`);
@@ -1922,7 +1922,7 @@ document.fonts&&document.fonts.ready.then(()=>{renderAll();drawLcd();});
   sc.onload=function(){try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}};document.head.appendChild(sc);})();
 </script>
 <script>
-(function(){var B='1796846056',touched=false;addEventListener('pointerdown',function(){touched=true},{once:true,capture:true});
+(function(){var B='1796846233',touched=false;addEventListener('pointerdown',function(){touched=true},{once:true,capture:true});
   fetch(location.pathname,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="pc-build" content="(\d+)"/);
     if(!m||+m[1]<=+B)return;var k='pc-upd-'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}
     if(!touched)location.reload();else if(window.toast)toast('A new version of Pocket Chop is out · reload the page to get it');}).catch(function(){});})();
