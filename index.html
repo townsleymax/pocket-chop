@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-skin="alu">
+<html lang="en" data-skin="pad" data-chrome="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#2b7b78">
@@ -781,7 +781,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:18px;border-radius:0;borde
 :root[data-phone] .sitelinks-top{display:none!important}
 @media not all and (min-width:1181px) and (min-height:600px){#adSide,.sitelinks-top{display:none!important}#adBottom:not([hidden]){margin:10px 12px 0}}
 </style>
-<meta name="pc-build" content="1796799736">
+<meta name="pc-build" content="1796802349">
 </head>
 <body>
 <script>
@@ -939,7 +939,7 @@ function bindP(o){// P.sample and P.keys always mean the current bank; they are 
   o.bank=Math.max(0,Math.min(NB-1,o.bank|0));
   for(const k of ['sample','keys'])Object.defineProperty(o,k,{configurable:true,enumerable:false,get(){return this.banks[this.bank][k];},set(v){this.banks[this.bank][k]=v;}});return o;}
 const fresh=()=>bindP({v:1,bank:0,env:{a:3,r:15},name:'Untitled song',bpm:92,swing:54,metro:false,quant:'1/16',rep:false,repQ:'1/16',mode:'pat',master:.8,vel:100,cur:0,page:0,sel:0,songSel:0,
-  banks:Array.from({length:NB},eBank),vin:{m:'clean',...VMACH.clean[1]},pats:Array.from({length:8},()=>({len:1,ev:[]})),song:[{p:0,n:2}],skin:'alu'});
+  banks:Array.from({length:NB},eBank),vin:{m:'clean',...VMACH.clean[1]},pats:Array.from({length:8},()=>({len:1,ev:[]})),song:[{p:0,n:2}],skin:'pad'});
 let P=fresh();
 const BUF={};
 const fmtSec=x=>x<10?x.toFixed(2)+' s':x<60?x.toFixed(1)+' s':Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
@@ -1361,7 +1361,7 @@ const TYPEF={plex:'"IBM Plex Sans"',space:'"Space Grotesk"',dm:'"DM Sans"',overp
 const FM=()=>FT().m,FS=()=>FT().s,RS=()=>FT().r;
 function applyType(t){if(!(t in TYPES))t='plex';document.documentElement.dataset.type=t;try{localStorage.setItem('pc-type',t)}catch(e){}_F=null;}
 const FLAT=new Set(['ses','steps','pad','cute']);
-function applySkin(){const sk=P.skin in SKINS?P.skin:'alu';document.documentElement.dataset.skin=sk;if(FLAT.has(sk))document.documentElement.dataset.chrome='flat';else delete document.documentElement.dataset.chrome;_F=null;$('#model').textContent=SKINS[P.skin]?SKINS[P.skin][1]:'PC-16';}
+function applySkin(){try{if(P.skin==='alu'&&!localStorage.getItem('pc-skin-picked'))P.skin='pad';}catch(e){}const sk=P.skin in SKINS?P.skin:'pad';document.documentElement.dataset.skin=sk;if(FLAT.has(sk))document.documentElement.dataset.chrome='flat';else delete document.documentElement.dataset.chrome;_F=null;$('#model').textContent=SKINS[P.skin]?SKINS[P.skin][1]:'PC-16';}
 function uiThr(){const s=P.sample,t=s.thr??.35,el=$('#thr');if(!el)return;el.value=t;$('#thro').textContent=Math.round(t*100)+'%';$('#thrw').classList.toggle('off',s.chop!=='auto');}
 function renderAll(){uiThr();applySkin();renderKeys();uiFn();uiTrans();renderChop();renderMem();renderGrid();renderTape();renderKeyP();renderVin();renderMfx();renderEnv();drawWave();}
 function changed(full){if(VIN)VIN.port.postMessage(P.vin);if(MG)MG.gain.value=P.master;mfxApply(MFXN);renderAll();save();}
@@ -1558,7 +1558,7 @@ function exportDlg(){const row=(lab,k,opts)=>`<div class="drow"><label>${lab}</l
     else{const w=wav(r.L,r.R,r.sr,XP.fmt==='w24'?24:16);if(dl){nm=base+'.zip';blob=zip([{name:base+'.wav',data:w}]);}else{nm=base+'.wav';blob=w instanceof Blob?w:new Blob([w],{type:'audio/wav'});}}
     set(1);XP.last={nm,blob};$('#xgo').textContent='Save '+nm;$('#xgo').onclick=()=>saveFile(nm,blob);toast('Rendered '+fmtT(r.dur));}catch(e){toast('Could not render: '+e.message);}};}
 function skinDlg(){openDlg(`<h2>Skin</h2><div class="skins">${Object.entries(SKINS).map(([k,[l]])=>`<button class="skn${P.skin===k?' on':''}" data-sk="${k}"><i style="background:var(--b)" data-sw="${k}"></i>${l}</button>`).join('')}</div><h2 style="margin-top:14px">Type</h2><div class="types">${Object.entries(TYPES).map(([k,[l,d]])=>`<button class="b${(document.documentElement.dataset.type||'plex')===k?' on':''}" data-ty="${k}" style="font-family:${k==='sys'?'Geneva,Tahoma':TYPEF[k]}"><b>${l}</b><small>${d} · 0123</small></button>`).join('')}</div><p class="hint">The skin and type also dress the shared video.</p><div class="drow"><button class="b" data-act="close">Done</button></div>`);
-  swatches();$$('#dbox [data-ty]').forEach(b=>b.onclick=()=>{applyType(b.dataset.ty);document.fonts.ready.then(()=>{renderAll();drawLcd();drawWave();});skinDlg();});$$('#dbox [data-sk]').forEach(b=>b.onclick=()=>{P.skin=b.dataset.sk;applySkin();save();skinDlg();drawWave();});}
+  swatches();$$('#dbox [data-ty]').forEach(b=>b.onclick=()=>{applyType(b.dataset.ty);document.fonts.ready.then(()=>{renderAll();drawLcd();drawWave();});skinDlg();});$$('#dbox [data-sk]').forEach(b=>b.onclick=()=>{P.skin=b.dataset.sk;try{localStorage.setItem('pc-skin-picked','1')}catch(e){}applySkin();save();skinDlg();drawWave();});}
 const SW={alu:['#d9d5c9','#4a4a48','#b8c0a0'],led:['#1c1c1c','#e8a33a','#120a02'],vfd:['#3a3d3f','#3fbf6a','#031008'],solar:['#4a5258','#7a4fa3','#aeb8a0'],pastel:['#f1efe9','#e0367a','#f4c430'],ses:['#3c3c3c','#ff8f2e','#f2cf3c'],steps:['#4a535b','#f7952b','#8fd14f'],pad:['#c9c7c0','#58595b','#d2322a'],cute:['#ffd3e4','#b8a4ff','#9fe3cf']};
 function swatches(){$$('#dbox [data-sw]').forEach(i=>{const [b,o,d]=SW[i.dataset.sw];i.style.background=`linear-gradient(${d} 0 30%,${b} 30% 70%,${o} 70%)`;});}
 
@@ -1723,7 +1723,7 @@ function shareDlg(result){if(!(result&&result.blob))result=null;const seg=(k,opt
     <p class="hint">${VS.src==='live'?'Recording starts, the dialog gets out of the way, and everything you play is filmed. Press Stop when you are done.':VS.src==='song'?'Plays the song tape from line 1 to the end'+(+VS.ns>1?', '+VS.ns+' times through':'')+', then stops by itself. Live has no time limit.':'Plays pattern '+LET[P.cur]+' '+VS.np+' times, then stops. Live has no time limit.'}${VTYPE?'':' This browser cannot record video.'}</p>`}</div>${result?'':`<div class="shs"><label>Skin</label><div class="skins">${Object.entries(SKINS).map(([k,[l]])=>`<button class="skn${P.skin===k?' on':''}" data-vsk="${k}"><i data-sw="${k}"></i>${l}</button>`).join('')}</div></div>`}</div>`);
   if(result){$('#vsave').onclick=()=>saveFile(fname()+'.'+result.ext,result.blob);$('#vagain').onclick=()=>shareDlg();return;}
   swatches();$$('#dbox [data-vk]').forEach(b=>b.onclick=()=>{VS[b.dataset.vk]=b.dataset.vv;VS.title=$('#vtitle').value;shareDlg();});
-  $$('#dbox [data-vsk]').forEach(b=>b.onclick=()=>{P.skin=b.dataset.vsk;applySkin();save();VS.title=$('#vtitle').value;shareDlg();drawWave();});
+  $$('#dbox [data-vsk]').forEach(b=>b.onclick=()=>{P.skin=b.dataset.vsk;try{localStorage.setItem('pc-skin-picked','1')}catch(e){}applySkin();save();VS.title=$('#vtitle').value;shareDlg();drawWave();});
   $('#vtitle').oninput=e=>{VS.title=e.target.value;};$('#vgo').onclick=()=>vStart();$('#vfs').onclick=()=>{VS.title=$('#vtitle').value;fsStart();};stageCanvas();stagePreview();}
 /* full screen: the stage fills the display, laid out for its shape; keys and transport keep working */
 const FSV={on:false,raf:0,el:null};
@@ -1907,7 +1907,7 @@ document.fonts&&document.fonts.ready.then(()=>{renderAll();drawLcd();});
   sc.onload=function(){try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}};document.head.appendChild(sc);})();
 </script>
 <script>
-(function(){var B='1796799736',touched=false;addEventListener('pointerdown',function(){touched=true},{once:true,capture:true});
+(function(){var B='1796802349',touched=false;addEventListener('pointerdown',function(){touched=true},{once:true,capture:true});
   fetch(location.pathname,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="pc-build" content="(\d+)"/);
     if(!m||+m[1]<=+B)return;var k='pc-upd-'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}
     if(!touched)location.reload();else if(window.toast)toast('A new version of Pocket Chop is out · reload the page to get it');}).catch(function(){});})();
