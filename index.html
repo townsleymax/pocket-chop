@@ -788,7 +788,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:18px;border-radius:0;borde
 :root[data-phone] .sitelinks-top{display:none!important}
 @media not all and (min-width:1181px) and (min-height:600px){#adSide,.sitelinks-top{display:none!important}#adBottom:not([hidden]){margin:10px 12px 0}}
 </style>
-<meta name="pc-build" content="1796847665">
+<meta name="pc-build" content="1796849259">
 </head>
 <body>
 <script>
@@ -1170,8 +1170,10 @@ function plLoad(given){const v=$('#plurl').value,o=given&&given.kind?given:plPar
     box.append(a);PL.el=a;}
   else{const f=document.createElement('iframe');f.src=o.src;if(o.short)f.className='short';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';f.title='Player';box.append(f);PL.el=f;}
   $('#plwhole').hidden=o.kind!=='file';plUi();}
-function phoneVidDlg(){openDlg(`<h2>Sample a video on a phone</h2><p>Phones don’t let a web page record another player’s sound directly, so use one of these:</p>
-  <ol class="phhow"><li><b>Screen recording</b> · best sound. Start your phone’s screen recording (iPhone: Control Center ⏺; Android: Quick Settings › Screen record, with media sound on). Play the part you want, here or in the YouTube app, stop the recording, then<div class="drow"><button class="b acc" data-act="plfile">Open the recording</button></div></li>
+// after the phone's own screen recorder: coming back to Pocket Chop offers the recording right away
+let SRW=0,SRH=false;document.addEventListener('visibilitychange',()=>{if(!SRW)return;if(document.hidden){SRH=true;return;}if(SRH&&Date.now()-SRW<20*60e3&&!CAP.on){SRH=false;SRW=0;openDlg(`<h2>Got your recording?</h2><p>Pick the screen recording you just made. Pocket Chop takes its sound and you choose the part to sample.</p><div class="drow"><button class="b acc" data-act="plfile">Open the recording</button><button class="b" data-act="close">Not now</button></div>`);}});
+function phoneVidDlg(){SRW=Date.now();SRH=false;openDlg(`<h2>Sample a video on a phone</h2><p>Phones don’t let a web page record another player’s sound directly, so use one of these:</p>
+  <ol class="phhow"><li><b>Screen recording</b> · best sound, built into your phone, no extra app. Start it (iPhone: swipe down for Control Center, tap ⏺; Android: Quick Settings › Screen record, with media sound on). Play the part you want, here or in the YouTube app, stop the recording and come back: Pocket Chop will offer to open it. Or<div class="drow"><button class="b acc" data-act="plfile">Open the recording</button></div></li>
   <li><b>Through the mic</b> · one tap, rougher sound. Turn the volume all the way up and take headphones off. The button starts the video and records it through the mic; press ⏺ on the calculator to stop.<div class="drow"><button class="b" data-act="plmic">● Play it and record</button></div></li></ol>
   <p class="hint">Only sample audio you have the rights to use.</p><div class="drow"><button class="b" data-act="close">Close</button></div>`);}
 async function plRec(){if(CAP.on){sampleStop();return;}if(!PL.kind){plLoad();if(!PL.kind)return;}
@@ -1941,7 +1943,7 @@ document.fonts&&document.fonts.ready.then(()=>{renderAll();drawLcd();});
   sc.onload=function(){try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}};document.head.appendChild(sc);})();
 </script>
 <script>
-(function(){var B='1796847665',touched=false;addEventListener('pointerdown',function(){touched=true},{once:true,capture:true});
+(function(){var B='1796849259',touched=false;addEventListener('pointerdown',function(){touched=true},{once:true,capture:true});
   fetch(location.pathname,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="pc-build" content="(\d+)"/);
     if(!m||+m[1]<=+B)return;var k='pc-upd-'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}
     if(!touched)location.reload();else if(window.toast)toast('A new version of Pocket Chop is out · reload the page to get it');}).catch(function(){});})();
