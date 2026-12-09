@@ -781,7 +781,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:18px;border-radius:0;borde
 :root[data-phone] .sitelinks-top{display:none!important}
 @media not all and (min-width:1181px) and (min-height:600px){#adSide,.sitelinks-top{display:none!important}#adBottom:not([hidden]){margin:10px 12px 0}}
 </style>
-<meta name="pc-build" content="1796790324">
+<meta name="pc-build" content="1796799302">
 </head>
 <body>
 <script>
@@ -1042,9 +1042,9 @@ const LEAD=.012;// live: schedule at least this far ahead, so no fade starts in 
 const safeT=(ctx,t)=>ctx instanceof OfflineAudioContext?t:Math.max(t,ctx.currentTime+LEAD);
 function voice(ctx,dest,k,v,when,till,list,semi){semi=semi||0;when=safeT(ctx,when);if(window.__vlog&&ctx===ac)__vlog.push({k,v,when,till});const B=P.banks[k>>4]||P.banks[0],s=B.sample,buf=s.id&&BUF[s.id];if(!buf||!s.b)return null;const p=B.keys[k&15],kk=k&15;
   const a=Math.max(0,s.b[kk]),e=Math.min(buf.duration,s.b[kk+1]);if(!(e-a>.002))return null;
-  const W=B.ws||{tune:0,fine:0,gain:1,pan:0},rate=Math.pow(2,(p.tune+W.tune+semi+(p.fine+W.fine)/100)/12),src=ctx.createBufferSource(),g=ctx.createGain(),pn=ctx.createStereoPanner(),kg=ctx.createGain();
+  const W=B.ws||{tune:0,fine:0,gain:1,pan:0},rate=Math.pow(2,(p.tune+W.tune+semi+(p.fine+W.fine)/100)/12),src=ctx.createBufferSource(),g=ctx.createGain(),pn=ctx.createStereoPanner(),kg=ctx.createGain(),lv=ctx.createGain();
   src.buffer=p.rev?revOf(buf):buf;src.playbackRate.value=rate;
-  const off=p.rev?buf.duration-e:a,dur=e-a,real=dur/rate,lvl=Math.max(0,v/127)*p.gain*W.gain*.7,E=envOf(k>>4),at=Math.max(.002,E.a/1000,p.att/1000);
+  const off=p.rev?buf.duration-e:a,dur=e-a,real=dur/rate,lvl=Math.max(0,v/127)*.7,E=envOf(k>>4),at=Math.max(.002,E.a/1000,p.att/1000);
   // a hit never plays past its own slice. Decay = how long it plays; Release = how long it takes to fade once it stops
   const rl=Math.max(.002,E.r/1000),sEnd=when+real,aEnd=when+Math.min(at,real/2);let end=sEnd;
   g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(lvl,aEnd);
@@ -1052,8 +1052,8 @@ function voice(ctx,dest,k,v,when,till,list,semi){semi=semi||0;when=safeT(ctx,whe
   if(stopAt<sEnd-.004){end=Math.min(sEnd,stopAt+rl);g.gain.setValueAtTime(lvl,stopAt);g.gain.setValueCurveAtTime(fadeCurve(lvl),stopAt,Math.max(.002,end-stopAt));}
   else{const fo=Math.max(.003,Math.min(rl,(sEnd-aEnd)*.85)),fs=sEnd-fo;g.gain.setValueAtTime(lvl,fs);g.gain.setValueCurveAtTime(fadeCurve(lvl),fs,fo);}
   const pd=dur;
-  pn.pan.value=Math.max(-1,Math.min(1,p.pan+W.pan));src.connect(g);g.connect(pn);pn.connect(kg);kg.connect(dest);src.start(when,off,pd);src.stop(end+.02);
-  const x={k,src,kg,when,end,gate:p.gate,grp:p.grp,semi};
+  pn.pan.value=Math.max(-1,Math.min(1,p.pan+W.pan));lv.gain.value=p.gain*W.gain;src.connect(g);g.connect(pn);pn.connect(lv);lv.connect(kg);kg.connect(dest);src.start(when,off,pd);src.stop(end+.02);
+  const x={k,src,kg,pn,lv,g,when,end,gate:p.gate,grp:p.grp,semi,rate,dur,lvl,aEnd,rl,fixed:stopAt<sEnd-.004,pt:when,bp:0};
   if(list){const ov=ovOf(k>>4);for(const y of list)if(y.when<when+1e-4&&y.end>when&&((y.k===k&&y.semi===semi)||((y.k>>4)===(k>>4)&&(ov==='cut'||(ov==='groups'&&p.grp&&y.grp===p.grp)))))kill(y,when);list.push(x);src.onended=()=>{const i=list.indexOf(x);if(i>=0)list.splice(i,1);try{kg.disconnect();}catch(_){}};}
   if(p.gate&&till!=null&&till<end)kill(x,till);
   return x;}
@@ -1061,6 +1061,12 @@ const FC=new Map();function fadeCurve(l){const k=Math.round(l*1e4);let c=FC.get(
 const OVH={layer:'Hits ring out over each other.',cut:'Each new hit stops the one playing: a clean chopped-break feel.',groups:'Only keys in the same group stop each other (set a key’s group below).'};
 const ovOf=b=>{const B=P.banks[b]||P.banks[P.bank];return B.ov||(B.keys.some(p=>p.grp)?'groups':'layer');};
 const envOf=(b)=>{const B=P.banks&&P.banks[b??P.bank],e=(B&&B.env)||P.env||{};return {a:e.a??3,r:e.r??15};};
+function liveUpd(){if(!ac)return;const t=ac.currentTime;for(const x of VO){if(x.end<=t||(x.cut!=null&&x.cut<=t)||!x.pn)continue;const B=P.banks[x.k>>4]||P.banks[0],p=B.keys[x.k&15],W=B.ws||{tune:0,fine:0,gain:1,pan:0};
+  const nr=Math.pow(2,(p.tune+W.tune+(x.semi||0)+(p.fine+W.fine)/100)/12);
+  try{if(Math.abs(nr-x.rate)>1e-6&&t>x.aEnd&&!x.fixed&&x.cut==null){x.bp+=Math.max(0,t-x.pt)*x.rate;x.pt=t;x.rate=nr;const sEnd=t+Math.max(.005,(x.dur-x.bp)/nr),fo=Math.max(.003,Math.min(x.rl,(sEnd-t)*.85));
+      x.g.gain.cancelScheduledValues(t);x.g.gain.setValueAtTime(x.lvl,t);x.g.gain.setValueAtTime(x.lvl,sEnd-fo);x.g.gain.setValueCurveAtTime(fadeCurve(x.lvl),sEnd-fo,fo);x.end=sEnd;x.src.stop(sEnd+.02);}
+    else if(t>=x.when){x.bp+=Math.max(0,t-x.pt)*x.rate;x.pt=t;x.rate=nr;}
+    x.src.playbackRate.setTargetAtTime(nr,t,.012);x.pn.pan.setTargetAtTime(Math.max(-1,Math.min(1,p.pan+W.pan)),t,.012);x.lv.gain.setTargetAtTime(p.gain*W.gain,t,.012);}catch(e){}}}
 function kill(x,when){if(x.end<=when||(x.cut!=null&&x.cut<=when))return;when=safeT(x.src.context,when);if(when<x.when)when=x.when;x.cut=when;try{const rl=Math.min(Math.max(.008,envOf(x.k>>4).r/1000),Math.max(.008,x.end-when));x.kg.gain.setValueAtTime(1,when);x.kg.gain.setValueCurveAtTime(fadeCurve(1),when,rl);x.end=when+rl+.002;x.src.stop(when+rl+.005);}catch(e){}}
 const FL=new Float64Array(64).fill(-9);const G=k=>P.bank*16+k;// when each key last sounded (audio clock)
 const anySoloAll=()=>P.banks.some(B=>B.keys.some(q=>q.solo));
@@ -1477,7 +1483,7 @@ document.addEventListener('pointerdown',e=>{if(e.target.matches&&e.target.matche
 document.addEventListener('input',e=>{const el=e.target;if(!el.dataset||!el.dataset.m)return;if(!fSnap){snap();fSnap=true;}const [g,k]=el.dataset.m.split('.'),m=MFX();m[g][k]=+el.value;if(!m[g].on){m[g].on=true;const c=el.closest('.mfc');if(c){c.classList.add('on');const b=c.querySelector('.mft');b.classList.add('on');b.setAttribute('aria-pressed','true');}}m.m='';$$('#mfxp .vm button').forEach(b=>b.classList.remove('on'));
   const o=document.querySelector(`[data-mo="${g}.${k}"]`);if(o)o.textContent=MFXD[g][2][k][4](m[g][k]);mfxApply(MFXN);save();});
 setInterval(()=>{const o=$('#mgr');if(!o||!MFXN||!MFX().lim.on){if(o)o.textContent='';return;}const r=MFXN.comp.reduction;const v=typeof r==='number'?r:(r&&r.value)||0;o.textContent=v<-.1?v.toFixed(1)+' dB':'';},120);
-document.addEventListener('input',e=>{const el=e.target;if(el.dataset&&el.dataset.b){if(!fSnap){snap();fSnap=true;}const [o,k]=el.dataset.b.split('.'),v=+el.value;if(o==='k')P.keys[P.sel][k]=v;else if(o==='e'){P.banks[P.bank].env={...envOf(),[k]:v};}else if(o==='w'){P.banks[P.bank].ws[k]=v;}else if(o==='v'){P.vin[k]=v;P.vin.m='';if(VIN)VIN.port.postMessage(P.vin);$$('.vm button').forEach(b=>b.classList.remove('on'));}
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset&&el.dataset.b){if(!fSnap){snap();fSnap=true;}const [o,k]=el.dataset.b.split('.'),v=+el.value;if(o==='k'){P.keys[P.sel][k]=v;liveUpd();}else if(o==='e'){P.banks[P.bank].env={...envOf(),[k]:v};}else if(o==='w'){P.banks[P.bank].ws[k]=v;liveUpd();}else if(o==='v'){P.vin[k]=v;P.vin.m='';if(VIN)VIN.port.postMessage(P.vin);$$('.vm button').forEach(b=>b.classList.remove('on'));}
     const out=document.querySelector(`output[data-o="${el.dataset.b}"]`);if(out)out.textContent=fmtB(el.dataset.b,v);save();return;}
   if(el.id==='thr'){const s=P.sample,buf=BUF[s.id];if(!fSnap){snap();fSnap=true;}s.thr=+el.value;$('#thro').textContent=Math.round(s.thr*100)+'%';if(buf){s.chop='auto';s.b=chopIn(buf,'auto',s.b&&s.b[0],s.b&&s.b[s.b.length-1],s.thr);renderKeys();renderChop();drawWave();renderKeyP();}save();return;}
   if(el.id==='swing'){P.swing=+el.value;$('#swingv').textContent=P.swing+'%';save();}else if(el.id==='master'){P.master=+el.value;if(MG)MG.gain.value=P.master;mfxApply(MFXN);save();}});
@@ -1898,7 +1904,7 @@ document.fonts&&document.fonts.ready.then(()=>{renderAll();drawLcd();});
   sc.onload=function(){try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}};document.head.appendChild(sc);})();
 </script>
 <script>
-(function(){var B='1796790324',touched=false;addEventListener('pointerdown',function(){touched=true},{once:true,capture:true});
+(function(){var B='1796799302',touched=false;addEventListener('pointerdown',function(){touched=true},{once:true,capture:true});
   fetch(location.pathname,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="pc-build" content="(\d+)"/);
     if(!m||+m[1]<=+B)return;var k='pc-upd-'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}
     if(!touched)location.reload();else if(window.toast)toast('A new version of Pocket Chop is out · reload the page to get it');}).catch(function(){});})();
