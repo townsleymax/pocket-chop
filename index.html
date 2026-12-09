@@ -2,7 +2,7 @@
 <html lang="en" data-skin="alu">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#2b7b78">
 <title>Pocket Chop · a sampler shaped like a calculator</title>
 <meta name="description" content="Pocket Chop is a free sampler drum machine shaped like a pocket calculator. Load or record a sound, chop it onto 16 keys, sequence patterns and share a video. Runs in your browser; nothing is uploaded.">
 <meta property="og:title" content="Pocket Chop · a sampler shaped like a calculator">
@@ -516,6 +516,113 @@ input[type=range]::-moz-range-thumb{width:10px;height:18px;border-radius:0;borde
 .colm .gtools #pager:empty{display:none}
 }
 @media (min-width:1181px) and (min-height:860px){.colm #wsp,.colm .keyrow .fds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== phone app shell (built by phoneSetup) ===== */
+#phone{display:none}
+:root[data-phone] body{overflow:hidden;height:100dvh;overscroll-behavior:none}
+:root[data-phone] body>*:not(#phone):not(#dlg):not(#pill):not(#toast){display:none!important}
+:root[data-phone] #phone{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);-webkit-tap-highlight-color:transparent}
+:root[data-phone] #phone button,:root[data-phone] #phone .ck{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+:root[data-phone] .pbar{flex:none;display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--panel);border-bottom:1px solid var(--edge)}
+:root[data-phone] .pbar .logo{flex:1 1 auto;min-width:0;margin:0;display:flex;align-items:center}
+:root[data-phone] .pbar .logo h1{margin:0;line-height:0}
+:root[data-phone] .pbar .logo svg{height:26px;width:auto;max-width:100%}
+:root[data-phone] .pbar .b{height:36px;padding:0 9px;font-size:13px;white-space:nowrap}
+:root[data-phone] .pbar .grp{display:flex;align-items:center;gap:2px;flex:none}
+:root[data-phone] .pbar .grp>span{display:none}
+:root[data-phone] .pbar .grp .b{width:30px;padding:0}
+:root[data-phone] .pbar #bpm{width:46px;height:36px;font-size:15px;padding:0 2px;text-align:center}
+:root[data-phone] .pv{flex:1 1 auto;min-height:0;display:none;overflow-y:auto;overflow-x:hidden;padding:8px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+:root[data-phone][data-ptab=pads] .pv[data-v=pads],:root[data-phone][data-ptab=smp] .pv[data-v=smp],:root[data-phone][data-ptab=grid] .pv[data-v=grid],:root[data-phone][data-ptab=song] .pv[data-v=song],:root[data-phone][data-ptab=more] .pv[data-v=more]{display:flex;flex-direction:column;gap:10px}
+:root[data-phone] .ptabs{flex:none;display:grid;grid-template-columns:repeat(5,1fr);background:var(--panel);border-top:1px solid var(--edge);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+:root[data-phone] .ptabs button{height:52px;border:0;background:none;font:600 13px var(--f);color:var(--dim);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative}
+:root[data-phone] .ptabs button i{font-style:normal;font-size:19px;line-height:1}
+:root[data-phone] .ptabs button.on{color:var(--ink)}
+:root[data-phone] .ptabs button.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:var(--acc)}
+:root[data-phone][data-chrome=flat] .ptabs button{color:var(--c-dim)}:root[data-phone][data-chrome=flat] .ptabs button.on{color:var(--c-txt)}
+/* pads */
+:root[data-phone] .pv[data-v=pads]{container-type:size;justify-content:center;align-items:center;padding:10px}
+:root[data-phone] .pv[data-v=pads] .calc{flex:none;width:min(100%,calc((100cqh - 62px) * .615));align-self:center}
+:root[data-phone] .pmem{flex:none;width:min(100%,calc((100cqh - 62px) * .615));display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+:root[data-phone] .pmem .mk{width:auto;height:40px;font-size:15px}
+:root[data-phone] #toast{bottom:calc(66px + env(safe-area-inset-bottom))}
+:root[data-phone] .pbar .b{flex:none}
+:root[data-phone] .pv[data-v=grid] .ph::after{display:none}
+:root[data-phone] #keys{touch-action:none}
+/* sample */
+:root[data-phone] .pv[data-v=smp] .smpu{flex:none}
+:root[data-phone] .pv[data-v=smp] .scrt{flex-wrap:wrap;row-gap:4px;height:auto}
+:root[data-phone] .pv[data-v=smp] .scrt>span{flex:1 1 100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root[data-phone] .pv[data-v=smp] .wave{height:120px}
+:root[data-phone] .pv[data-v=smp] .deck{padding:8px}
+:root[data-phone] .pv[data-v=smp] .deck .dl{width:100%;flex-basis:100%}
+:root[data-phone] .pv[data-v=smp] .deck .b,:root[data-phone] .pv[data-v=smp] .deck .seg button{height:36px}
+:root[data-phone] .pv[data-v=smp] .ovw{display:flex;flex-wrap:wrap;gap:6px;width:100%;margin-top:4px}
+:root[data-phone] .pv[data-v=smp] #wsp{min-width:0;grid-template-columns:minmax(0,1fr);flex:1 1 100%}
+:root[data-phone] .pv[data-v=smp] .envr{grid-template-columns:4.2em minmax(0,1fr) 4em;height:30px}
+:root[data-phone] .pv[data-v=smp] .thr{flex:1 1 100%}:root[data-phone] .pv[data-v=smp] .thr input{flex:1;width:auto}
+:root[data-phone] .pv[data-v=smp] .keyrow .kopts{min-width:0;flex:1 1 100%}
+:root[data-phone] .pv[data-v=smp] .keyrow .fds{flex:1 1 100%;justify-content:space-between}
+:root[data-phone] .pv[data-v=smp] .keyrow .fd input{height:84px;width:30px}
+:root[data-phone] .pv[data-v=smp] .hint.dropk{display:none}
+:root[data-phone] .pv[data-v=smp] #srcp{flex:none}
+/* grid */
+:root[data-phone] .pv[data-v=grid]{padding:6px}
+:root[data-phone] .pv[data-v=grid]>.panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:6px;margin:0}
+:root[data-phone] .pv[data-v=grid] .ph{flex-wrap:wrap;row-gap:6px}
+:root[data-phone] .pv[data-v=grid] .ph .mem{flex:1 1 100%;order:3;margin:0;display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+:root[data-phone] .pv[data-v=grid] .ph .mk{width:auto;height:32px}
+:root[data-phone] .pv[data-v=grid] .ph small{margin-left:auto}
+:root[data-phone] .pv[data-v=grid] .gtools{gap:6px;margin:6px 0;flex:none}
+:root[data-phone] .pv[data-v=grid] .gtools .grp{gap:4px}
+:root[data-phone] .pv[data-v=grid] .gtools .b,:root[data-phone] .pv[data-v=grid] .gtools .seg button{height:32px;padding:0 9px}
+:root[data-phone] .pv[data-v=grid] .gtools #bigb{display:none}
+:root[data-phone] .pv[data-v=grid] .gw{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;overscroll-behavior:contain}
+:root[data-phone] .pv[data-v=grid] .grid{flex:1 0 auto;min-width:calc(66px + var(--steps,16) * var(--cw,24px) * var(--gz,1) * .75);grid-template-columns:66px repeat(var(--steps,16),minmax(calc(var(--cw,24px) * var(--gz,1) * .75),1fr));grid-template-rows:22px repeat(var(--rows,16),minmax(calc(24px * var(--gz,1)),1fr))}
+:root[data-phone] .pv[data-v=grid] .rh{height:auto;padding:0 3px;gap:2px}
+:root[data-phone] .pv[data-v=grid] .rh kbd{display:none}
+:root[data-phone] .pv[data-v=grid] .rh .ms{width:20px;min-width:0;padding:0;font-size:10px}
+:root[data-phone] .pv[data-v=grid] .grid.seltool{touch-action:none}
+:root[data-phone] .pv[data-v=grid]>.panel>.hint{display:none}
+/* song + more */
+:root[data-phone] .pv[data-v=song] #modeseg{align-self:flex-start;flex:none}
+:root[data-phone] .pv[data-v=song] #modeseg button{height:36px;padding:0 16px}
+:root[data-phone] .pv[data-v=song] .tape{flex:none}
+:root[data-phone] .pv[data-v=song] .tl{max-height:none}
+:root[data-phone] .pv[data-v=more] .top,:root[data-phone] .pv[data-v=more] .trans{position:static;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;margin:0;border-radius:10px;background:var(--panel);border:1px solid var(--edge);flex:none;height:auto}
+:root[data-phone] .pv[data-v=more] .top #pname{flex:1 1 100%;width:auto;height:40px}
+:root[data-phone] .pv[data-v=more] .top .sp,:root[data-phone] .pv[data-v=more] .trans #pos{display:none}
+:root[data-phone] .pv[data-v=more] .top .b,:root[data-phone] .pv[data-v=more] .trans .b,:root[data-phone] .pv[data-v=more] .trans select{height:38px}
+:root[data-phone] .pv[data-v=more] .trans .grp{flex:1 1 100%;display:flex;align-items:center;gap:8px}
+:root[data-phone] .pv[data-v=more] .trans .grp:empty{display:none}
+:root[data-phone] .pv[data-v=more] .trans .grp>span{min-width:5em}
+:root[data-phone] .pv[data-v=more] .trans input.h{flex:1;width:auto}
+:root[data-phone] .pv[data-v=more] #vinp{flex:none}
+:root[data-phone] .pv[data-v=grid] .gtools{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding-bottom:2px;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+:root[data-phone] .pv[data-v=grid] .gtools::-webkit-scrollbar{display:none}
+:root[data-phone] .pv[data-v=grid] .gtools>.grp{flex:none}
+:root[data-phone] .pv[data-v=grid] .gtools>.grp:last-child{padding-right:40px}
+:root[data-phone] .pv[data-v=pads]{padding:8px 10px}
+@media (orientation:landscape){
+:root[data-phone] #phone{display:grid;grid-template-columns:calc(76px + env(safe-area-inset-left)) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding-left:0}
+:root[data-phone] .pbar{grid-column:2;grid-row:1;padding:4px 8px}
+:root[data-phone] .pbar .logo svg{height:22px}
+:root[data-phone] .pbar .b,:root[data-phone] .pbar #bpm{height:32px}
+:root[data-phone] .pv{grid-column:2;grid-row:2}
+:root[data-phone] .ptabs{grid-column:1;grid-row:1/3;grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr);border-top:0;border-right:1px solid var(--edge);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left)}
+:root[data-phone] .ptabs button{height:auto;font-size:12px}
+:root[data-phone] .ptabs button.on::before{top:24%;bottom:24%;left:0;right:auto;width:3px;height:auto;border-radius:0 3px 3px 0}
+:root[data-phone][data-ptab=pads] .pv[data-v=pads]{flex-direction:row;gap:16px}
+:root[data-phone] .pv[data-v=pads] .calc{width:min(60%,calc((100cqh - 8px) * .615))}
+:root[data-phone] .pmem{width:auto;grid-template-columns:repeat(2,58px);gap:8px}
+:root[data-phone] .pmem .mk{height:min(44px,calc((100cqh - 30px) / 4))}
+:root[data-phone] #toast{bottom:12px}
+:root[data-phone] .pv[data-v=grid] .ph .mk{height:26px}
+:root[data-phone] .pv[data-v=grid] .grid{grid-template-rows:22px repeat(var(--rows,16),calc(24px * var(--gz,1)))}
+:root[data-phone] .pv[data-v=smp] .wave{height:100px}
+}
+:root[data-phone] [data-act=sample][data-v=screen]{display:none!important}
+:root[data-phone] .pv[data-v=more] .sitelinks-foot{display:block!important;flex:none}:root[data-phone] .pv[data-v=more] #adBottom:not([hidden]){display:block!important;flex:none;margin:0}
 </style>
 <style>
 .adslot{display:block;margin-top:10px;min-height:120px;overflow:hidden}
@@ -530,6 +637,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:18px;border-radius:0;borde
 }
 @media not all and (min-width:1181px) and (min-height:600px){#adSide,.cols .sitelinks{display:none!important}#adBottom:not([hidden]){margin:10px 12px 0}}
 </style>
+<meta name="pc-build" content="1796782148">
 </head>
 <body>
 <script>
@@ -1014,7 +1122,7 @@ const scopeAll=()=>P.scope==='all',inScope=e=>scopeAll()||(e.k>>4)===P.bank;
 function renderScope(){const m='M'+(P.bank+1),a=scopeAll();$$('#scopeseg button').forEach(b=>b.classList.toggle('on',b.dataset.v===(a?'all':'bank')));const sb=$('#scopebk');if(sb)sb.textContent=m+' only';
   const h=$('#gbkh');if(h)h.textContent='Editing bank '+m+(a?' · Copy and Clear touch all banks.':' · other banks’ hits are left alone.');
   const c=$('#copyb');if(c)c.textContent=COPY!=null?'Pick a memory…':(a?'Copy to…':'Copy '+m+' to…');const cl=$('#clrb');if(cl)cl.textContent=a?'Clear':'Clear '+m;}
-function renderMem(){renderScope();const pi=T.playing?posInfo().pi:-1;$('#mem').innerHTML=LET.split('').map((l,i)=>`<button class="mk${i===P.cur?' on':''}${P.pats[i].ev.length?' has':''}${pi===i?' play':''}${T.queue===i?' q':''}" data-act="pat" data-v="${i}" aria-label="Pattern ${l}">${l}</button>`).join('');
+function renderMem(){renderScope();const pi=T.playing?posInfo().pi:-1;$('#mem').innerHTML=LET.split('').map((l,i)=>`<button class="mk${i===P.cur?' on':''}${P.pats[i].ev.length?' has':''}${pi===i?' play':''}${T.queue===i?' q':''}" data-act="pat" data-v="${i}" aria-label="Pattern ${l}">${l}</button>`).join('');{const pm=$('#pmem');if(pm)pm.innerHTML=$('#mem').innerHTML;}
   const pt=P.pats[P.cur];{const nb=pt.ev.filter(e=>(e.k>>4)===P.bank).length;$('#patinfo').textContent=LET[P.cur]+' · '+pt.len+' bar'+(pt.len>1?'s':'')+' · M'+(P.bank+1)+' '+nb+(nb===1?' hit':' hits')+(pt.ev.length>nb?' · all '+pt.ev.length:'');}
   $$('#lenseg button').forEach(b=>b.classList.toggle('on',+b.dataset.v===pt.len));$$('#velseg button').forEach(b=>b.classList.toggle('on',+b.dataset.v===P.vel));
   if(P.page>=pt.len)P.page=0;$('#pager').innerHTML=false?'<span>Bar</span><div class="seg">'+Array.from({length:pt.len},(_,i)=>`<button class="${i===P.page?'on':''}" data-act="page" data-v="${i}">${i+1}</button>`).join('')+'</div>':'';
@@ -1072,7 +1180,7 @@ function frame(){drawLcd();if(ac){const now=ac.currentTime;$$('#keys .ck').forEa
   if(pi&&lastPi!==pi.pi){lastPi=pi.pi;renderMemPlay(pi);}
   $('#pos').textContent=T.playing&&pi?(P.mode==='song'?'Line '+(pi.e+1)+' · ':'')+LET[pi.pi]+' '+(Math.floor(pi.s/16)+1)+'.'+(Math.floor(pi.s%16/4)+1)+'.'+(pi.s%4+1):'';
   if(VREC.on)stageFrame();requestAnimationFrame(frame);}
-function renderMemPlay(pi){$$('#mem .mk').forEach(b=>b.classList.toggle('play',!!pi&&+b.dataset.v===pi.pi));}
+function renderMemPlay(pi){$$('#mem .mk,#pmem .mk').forEach(b=>b.classList.toggle('play',!!pi&&+b.dataset.v===pi.pi));}
 
 /* ---------- step grid editing ---------- */
 let paint=null;
@@ -1561,6 +1669,25 @@ try{srcTab(localStorage.getItem('pc-src')||'pl')}catch(e){srcTab('pl')}
 $('#plurl').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();plLoad();}e.stopPropagation();});
 try{applyType(localStorage.getItem('pc-type')||'plex')}catch(e){applyType('plex')}
 try{setBig(localStorage.getItem('pc-big')==='1')}catch(e){}
+
+const PHQ=matchMedia('(max-width:600px), (max-height:500px) and (pointer:coarse)'),PHM=[];let PHONE=false;
+const PTABS=[['pads','Pads','▦'],['smp','Sample','∿'],['grid','Grid','▤'],['song','Song','≡'],['more','More','⋯']];
+function phTab(v){if(!PTABS.some(t=>t[0]===v))v='pads';const r=document.documentElement;r.dataset.ptab=v;try{localStorage.setItem('pc-ptab',v)}catch(e){}
+  $$('#phone .ptabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));const pv=$(`#phone .pv[data-v="${v}"]`);if(pv)pv.scrollTop=0;
+  requestAnimationFrame(()=>{try{drawWave();drawLcd();}catch(e){}});}
+function phoneSetup(on){if(on===PHONE)return;PHONE=on;const r=document.documentElement;
+  if(on){let sh=$('#phone');if(!sh){sh=document.createElement('div');sh.id='phone';sh.innerHTML='<div class="pbar"></div>'+PTABS.map(t=>`<div class="pv" data-v="${t[0]}"></div>`).join('')+'<nav class="ptabs">'+PTABS.map(([v,l,ic])=>`<button data-act="ptab" data-v="${v}"><i aria-hidden="true">${ic}</i>${l}</button>`).join('')+'</nav>';document.body.appendChild(sh);}
+    const mv=(el,dst)=>{if(typeof el==='string')el=$(el);if(!el)return;const ph=document.createComment('pc');el.parentNode.insertBefore(ph,el);PHM.push([el,ph]);sh.querySelector(dst).appendChild(el);};
+    mv('.top .logo','.pbar');mv('#playb','.pbar');mv('#recb','.pbar');mv($('#bpm').parentNode,'.pbar');
+    mv('#calc','[data-v=pads]');if(!$('#pmem'))sh.querySelector('[data-v=pads]').insertAdjacentHTML('beforeend','<div class="pmem" id="pmem" role="group" aria-label="Patterns"></div>');try{renderMem()}catch(e){}
+    mv('.colm>.smpu','[data-v=smp]');mv('#srcp','[data-v=smp]');
+    mv($('#grid').closest('.panel'),'[data-v=grid]');
+    mv('#modeseg','[data-v=song]');mv('#tape','[data-v=song]');
+    mv('header.top','[data-v=more]');mv('.trans','[data-v=more]');mv('#vinp','[data-v=more]');mv('#adBottom','[data-v=more]');mv('.sitelinks-foot','[data-v=more]');
+    r.dataset.phone='';let t='pads';try{t=localStorage.getItem('pc-ptab')||'pads'}catch(e){}phTab(t);}
+  else{while(PHM.length){const [el,ph]=PHM.pop();ph.parentNode.insertBefore(el,ph);ph.remove();}delete r.dataset.phone;delete r.dataset.ptab;requestAnimationFrame(()=>{try{drawWave();drawLcd();}catch(e){}});}}
+ACT.ptab=d=>phTab(d.v);
+phoneSetup(PHQ.matches);PHQ.addEventListener('change',e=>phoneSetup(e.matches));
 boot();
 document.fonts&&document.fonts.ready.then(()=>{renderAll();drawLcd();});
 }
@@ -1573,6 +1700,12 @@ document.fonts&&document.fonts.ready.then(()=>{renderAll();drawLcd();});
   ins.setAttribute('data-ad-format','auto');ins.setAttribute('data-full-width-responsive','true');box.appendChild(ins);
   var sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(C.adsenseClient);
   sc.onload=function(){try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}};document.head.appendChild(sc);})();
+</script>
+<script>
+(function(){var B='1796782148',touched=false;addEventListener('pointerdown',function(){touched=true},{once:true,capture:true});
+  fetch(location.pathname,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="pc-build" content="(\d+)"/);
+    if(!m||+m[1]<=+B)return;var k='pc-upd-'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}
+    if(!touched)location.reload();else if(window.toast)toast('A new version of Pocket Chop is out · reload the page to get it');}).catch(function(){});})();
 </script>
 </body>
 </html>
